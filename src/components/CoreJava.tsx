@@ -10,7 +10,7 @@ const stats = [
 const concepts = [
   { icon: FiLayers, title: "OOP & design patterns", text: "Encapsulated domain models, clear interfaces, and patterns chosen for the problem, not for show.", points: ["Encapsulation", "Inheritance", "Polymorphism", "SOLID", "Builder", "Factory", "Strategy", "Converter / Populator"], practice: "SAP Commerce populators & converters; TREX and Zaiqa domain models" },
   { icon: FiZap, title: "Concurrency & the JVM", text: "Safe parallel work and an understanding of what the JVM is doing underneath.", points: ["Threads", "ExecutorService", "CompletableFuture", "synchronized / volatile", "Heap & GC", "Profiling"], practice: "Backend and database bottlenecks traced with Dynatrace and Datadog" },
-  { icon: FiShield, title: "Exceptions & robust code", text: "Failing clearly, validating early, and leaving an audit trail.", points: ["Checked vs unchecked", "Custom exceptions", "try-with-resources", "Validation", "Global error handling"], practice: "SmartHIS validations, exception handling, and audit logging" },
+  { icon: FiShield, title: "Exceptions & robust code", text: "Failing clearly, validating early, and leaving an audit trail.", points: ["Checked vs unchecked", "Custom exceptions", "try-with-resources", "Validation", "Global error handling"], practice: "SmartHIS ABDM gateway error handling, Twilio retries, and validations" },
   { icon: FiCpu, title: "Modern Java (8 → 21)", text: "Expressive, declarative code with fewer moving parts.", points: ["Lambdas", "Streams API", "Optional", "Records", "Sealed types", "Pattern matching"], practice: "Zaiqa built on Java 21 and Spring Boot" },
 ];
 

@@ -6,7 +6,8 @@ import phoenixAward from "./images/cjss-phoenix-award.jpg";
 import { CredentialsSection, EducationSection, SkillsSection } from "./components/ProfileDetails";
 import { FlowDiagram } from "./components/FlowDiagram";
 import { BrandMark } from "./components/BrandMark";
-import { docusignFlow, ragFlow, releaseFlow, sapBcrsFlow, smartHisFlow, trexAiFlow, zaiqaFlow } from "./diagrams";
+import { SmartHisCaseStudy } from "./components/SmartHisCaseStudy";
+import { docusignFlow, ragFlow, releaseFlow, sapBcrsFlow, trexAiFlow, zaiqaFlow } from "./diagrams";
 
 const resumeFile = "Mohammad_Sohail_Ahmed_Resume.pdf";
 const resumeHref = `${import.meta.env.BASE_URL}docs/${resumeFile}`;
@@ -110,7 +111,7 @@ function About() {
         </div>
         <div className="about-content">
           <p>At CJSS Technologies, I build and support TREX, Changi Airport Group&apos;s cloud-native marketplace platform. My work spans Java and Spring Boot services, AWS workflows, the TREX–SAP Commerce Cloud integration for iShopChangi, DocuSign Merchant Onboarding, and the details that keep production systems reliable.</p>
-          <p>Outside client delivery, I&apos;m building Zaiqa, a hospitality operations platform, and exploring applied AI through retrieval-augmented generation, vector search, and multi-agent systems. I value clear thinking, careful execution, and the people who make great work possible.</p>
+          <p>Outside client delivery, I built SmartHIS, a multi-tenant hospital information system integrated with India&apos;s Ayushman Bharat Digital Mission (ABHA), with WhatsApp appointment notifications and a GitHub Actions release pipeline. I&apos;m now building Zaiqa, a hospitality operations platform, and exploring applied AI through retrieval-augmented generation, vector search, and multi-agent systems. I value clear thinking, careful execution, and the people who make great work possible.</p>
           <div className="about-principles" aria-label="Areas of focus">
             <div><span>01 / BUILD</span><strong>Backend systems</strong><small>Clear APIs and resilient services.</small></div>
             <div><span>02 / DELIVER</span><strong>Integrations at scale</strong><small>From requirements to production support.</small></div>
@@ -245,7 +246,7 @@ const work = [
     featured: true,
   },
   {
-    number: "02",
+    number: "03",
     label: "INDEPENDENT PROJECT  /  APPLIED AI",
     title: "Multi-Agent RAG Platform",
     description: "An AI assistant architecture that connects document ingestion, embeddings, semantic retrieval, and grounded response generation across specialized agents.",
@@ -255,35 +256,32 @@ const work = [
     spec: ragFlow,
     tone: "dark",
     footer: "Context-aware · Access-controlled",
-  },
-  {
-    number: "03",
-    label: "BACKEND PROJECT  /  HEALTHCARE",
-    title: "SmartHIS",
-    description: "A healthcare information system with a modular backend for patient registration, appointments, billing, pharmacy, laboratory, administration, and audit logging.",
-    detail: "Designed relational data models and secure workflows with JWT and role-based access, plus validation and deployment troubleshooting.",
-    tools: ["JAVA", "SPRING BOOT", "POSTGRESQL", "JWT / RBAC"],
-    system: "system-02",
-    spec: smartHisFlow,
-    tone: "light",
-    footer: "Modular · Auditable · Role-based",
+    featured: true,
   },
 ];
+
+function WorkCard({ project }: { project: (typeof work)[number] }) {
+  return <article className={"work-card" + (project.featured ? " work-card-featured" : "")}>
+    <div className="work-card-top"><span>{project.label}</span><span className="work-card-number">{project.number}</span></div>
+    <div className={"project-system " + project.system}>
+      <span className="system-label">SYSTEM FLOW</span>
+      <FlowDiagram spec={project.spec} tone={project.tone as "dark" | "light"} className="system-diagram" />
+      <div className="system-footer"><FiCheck aria-hidden="true" />{project.footer}</div>
+    </div>
+    <div className="work-card-body"><h3>{project.title}</h3><p>{project.description}</p><p className="work-detail">{project.detail}</p></div>
+    <div className="work-card-bottom">{project.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
+  </article>;
+}
 
 function Work() {
   return <section className="work-section section-pad" id="work">
     <div className="shell">
-      <div className="work-top"><SectionHeading number="03" eyebrow="SELECTED WORK" title="Ideas into architecture." copy="Systems that connect careful engineering with practical problems — from hospitality operations and intelligent retrieval to healthcare." /><span className="work-count">THREE SELECTED PROJECTS</span></div>
-      <div className="work-grid">{work.map((project) => <article className={"work-card" + (project.featured ? " work-card-featured" : "")} key={project.number}>
-        <div className="work-card-top"><span>{project.label}</span><span className="work-card-number">{project.number}</span></div>
-        <div className={"project-system " + project.system}>
-          <span className="system-label">SYSTEM FLOW</span>
-          <FlowDiagram spec={project.spec} tone={project.tone as "dark" | "light"} className="system-diagram" />
-          <div className="system-footer"><FiCheck aria-hidden="true" />{project.footer}</div>
-        </div>
-        <div className="work-card-body"><h3>{project.title}</h3><p>{project.description}</p><p className="work-detail">{project.detail}</p></div>
-        <div className="work-card-bottom">{project.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
-      </article>)}</div>
+      <div className="work-top"><SectionHeading number="03" eyebrow="SELECTED WORK" title="Ideas into architecture." copy="Systems that connect careful engineering with practical problems — from hospitality operations and national-scale healthcare integration to intelligent retrieval." /><span className="work-count">THREE SELECTED PROJECTS</span></div>
+      <div className="work-grid">
+        <WorkCard project={work[0]} />
+        <SmartHisCaseStudy />
+        <WorkCard project={work[1]} />
+      </div>
     </div>
   </section>;
 }
