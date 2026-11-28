@@ -129,22 +129,129 @@ export const ragFlow: FlowSpec = {
 };
 
 export const smartHisFlow: FlowSpec = {
-  width: 532,
-  height: 196,
-  ariaLabel: "SmartHIS: patient registration, appointments, laboratory and pharmacy services, then billing",
+  width: 912,
+  height: 204,
+  ariaLabel: "SmartHIS architecture: staff sign in, the tenant and role scope is applied, registration links ABHA through the ABDM gateway, appointments send WhatsApp notifications through Twilio, clinical work in OPD, inpatient and laboratory flows into billing and then reports",
   nodes: [
-    { id: "reg", x: tight(0), y: 98, w: 112, label: "Registration", sub: "patient intake", kind: "start" },
-    { id: "appt", x: tight(1), y: 98, w: 112, label: "Appointments", sub: "doctor slots" },
-    { id: "lab", x: tight(2), y: 46, w: 112, label: "Laboratory", sub: "orders · results" },
-    { id: "pharmacy", x: tight(2), y: 150, w: 112, label: "Pharmacy", sub: "dispense · stock" },
-    { id: "billing", x: tight(3), y: 98, w: 112, label: "Billing", sub: "audit-logged", kind: "end" },
+    { id: "login", x: col(0), y: 102, label: "Staff sign-in", sub: "JWT · secure cookie", kind: "start" },
+    { id: "tenant", x: col(1), y: 102, label: "Tenant + RBAC", sub: "RLS · privileges" },
+    { id: "reg", x: col(2), y: 36, label: "Registration", sub: "UHID · search" },
+    { id: "appt", x: col(2), y: 168, label: "Appointments", sub: "schedules · absences" },
+    { id: "abdm", x: col(3), y: 36, label: "ABDM gateway", sub: "ABHA · M1", kind: "ai" },
+    { id: "clinical", x: col(3), y: 102, label: "Clinical", sub: "OPD · IPD · Lab" },
+    { id: "wa", x: col(3), y: 168, label: "WhatsApp", sub: "Twilio notifications", kind: "ai" },
+    { id: "billing", x: col(4), y: 102, label: "Billing", sub: "cash · invoices" },
+    { id: "reports", x: col(5), y: 102, label: "Reports", sub: "revenue · cash", kind: "end" },
   ],
   edges: [
-    { from: "reg", to: "appt" },
-    { from: "appt", to: "lab" },
-    { from: "appt", to: "pharmacy" },
-    { from: "lab", to: "billing" },
-    { from: "pharmacy", to: "billing" },
+    { from: "login", to: "tenant" },
+    { from: "tenant", to: "reg" },
+    { from: "tenant", to: "appt" },
+    { from: "reg", to: "abdm" },
+    { from: "reg", to: "clinical" },
+    { from: "appt", to: "clinical" },
+    { from: "appt", to: "wa" },
+    { from: "clinical", to: "billing" },
+    { from: "billing", to: "reports" },
+  ],
+};
+
+export const abdmFlow: FlowSpec = {
+  width: 760,
+  height: 252,
+  ariaLabel: "ABDM ABHA (M1): creating an ABHA with consent, encrypted Aadhaar OTP, mobile verification, ABHA address and ABHA card; or verifying an existing ABHA by ABHA number or mobile OTP, choosing an account, fetching the profile, and linking it to the hospital patient",
+  lanes: [{ y: 24, label: "CREATE ABHA  ·  AADHAAR OTP" }, { y: 166, label: "VERIFY EXISTING ABHA  ·  ABHA NUMBER OR MOBILE" }],
+  nodes: [
+    { id: "consent", x: col(0), y: 58, label: "Patient consent", sub: "ABDM-approved text", kind: "start" },
+    { id: "aadhaar", x: col(1), y: 58, label: "Aadhaar OTP", sub: "RSA-OAEP encrypted", kind: "ai" },
+    { id: "mobile", x: col(2), y: 58, label: "Mobile verify", sub: "OTP when needed" },
+    { id: "address", x: col(3), y: 58, label: "ABHA address", sub: "suggest · create" },
+    { id: "card", x: col(4), y: 58, label: "ABHA card", sub: "profile · download" },
+    { id: "lookup", x: col(0), y: 200, label: "ABHA no. / mobile", sub: "receptionist search", w: 132, kind: "start" },
+    { id: "otp", x: col(1), y: 200, label: "Login OTP", sub: "Aadhaar or mobile", kind: "ai" },
+    { id: "pick", x: col(2), y: 200, label: "Pick account", sub: "ABHAs on 1 mobile" },
+    { id: "profile", x: col(3), y: 200, label: "ABHA profile", sub: "ABDM demographics" },
+    { id: "linked", x: col(4), y: 200, label: "Linked patient", sub: "UHID ↔ ABHA", kind: "end" },
+  ],
+  edges: [
+    { from: "consent", to: "aadhaar" },
+    { from: "aadhaar", to: "mobile" },
+    { from: "mobile", to: "address" },
+    { from: "address", to: "card" },
+    { from: "card", to: "linked", route: "v", dashed: true, label: "link to patient" },
+    { from: "lookup", to: "otp" },
+    { from: "otp", to: "pick" },
+    { from: "pick", to: "profile" },
+    { from: "profile", to: "linked" },
+  ],
+};
+
+export const whatsappFlow: FlowSpec = {
+  width: 760,
+  height: 156,
+  ariaLabel: "WhatsApp appointment notifications: an appointment is booked, rescheduled or cancelled, a notification is written to an outbox in the same transaction, a per-tenant dispatcher sends it through the Twilio API with an approved template, and a signed status callback records delivery; failures are retried",
+  nodes: [
+    { id: "event", x: col(0), y: 46, label: "Appointment event", sub: "book · move · cancel", w: 132, kind: "start" },
+    { id: "outbox", x: col(1), y: 46, label: "Outbox", sub: "same transaction" },
+    { id: "dispatch", x: col(2), y: 46, label: "Dispatcher", sub: "per tenant · RLS" },
+    { id: "twilio", x: col(3), y: 46, label: "Twilio API", sub: "approved template", kind: "ai" },
+    { id: "status", x: col(4), y: 46, label: "Delivered", sub: "signed callback", kind: "end" },
+  ],
+  edges: [
+    { from: "event", to: "outbox" },
+    { from: "outbox", to: "dispatch" },
+    { from: "dispatch", to: "twilio" },
+    { from: "twilio", to: "status" },
+    { from: "twilio", to: "dispatch", route: "below", depth: 44, dashed: true, label: "retry after 1 · 5 · 15 min, then reception can resend" },
+  ],
+};
+
+export const rbacFlow: FlowSpec = {
+  width: 760,
+  height: 156,
+  ariaLabel: "Multi-tenant access control: staff sign in with a JWT in an HttpOnly cookie, the tenant is set for every transaction so PostgreSQL row-level security filters the data, the user's role is resolved, menu privileges allow access, query, add, update or delete, and the screen or API shows only allowed actions",
+  nodes: [
+    { id: "login", x: col(0), y: 46, label: "Staff sign-in", sub: "JWT · HttpOnly", kind: "start" },
+    { id: "tenant", x: col(1), y: 46, label: "Tenant context", sub: "set_config · RLS" },
+    { id: "role", x: col(2), y: 46, label: "Role", sub: "13 roles" },
+    { id: "priv", x: col(3), y: 46, label: "Menu privileges", sub: "access · CRUD", kind: "ai" },
+    { id: "scope", x: col(4), y: 46, label: "Screen / API", sub: "allowed actions only", kind: "end" },
+  ],
+  edges: [
+    { from: "login", to: "tenant" },
+    { from: "tenant", to: "role" },
+    { from: "role", to: "priv" },
+    { from: "priv", to: "scope" },
+    { from: "tenant", to: "scope", route: "below", depth: 44, dashed: true, label: "PostgreSQL filters every row by tenant, enforced in the database" },
+  ],
+};
+
+export const hisReleaseFlow: FlowSpec = {
+  width: 760,
+  height: 252,
+  ariaLabel: "SmartHIS release lifecycle on GitHub Actions: pull requests with Conventional Commits run a Flyway migration check on a fresh PostgreSQL database, merges to feature/development build a Docker image to GitHub Container Registry and deploy to DEV over a Cloudflare Tunnel; promoting to main deploys production behind an environment gate with a health check, and release-please tags the version, writes the changelog and opens a back-merge with the next snapshot",
+  lanes: [{ y: 24, label: "PULL REQUEST → DEV  (feature/development)" }, { y: 166, label: "MAIN → PRODUCTION  ·  RELEASE-PLEASE VERSIONING" }],
+  nodes: [
+    { id: "branch", x: col(0), y: 58, label: "Pull request", sub: "conventional commits", kind: "start" },
+    { id: "flyway", x: col(1), y: 58, label: "Flyway check", sub: "fresh Postgres 16" },
+    { id: "merge", x: col(2), y: 58, label: "Merge", sub: "feature/development" },
+    { id: "image", x: col(3), y: 58, label: "Docker image", sub: "Buildx → GHCR", kind: "ai" },
+    { id: "dev", x: col(4), y: 58, label: "DEV", sub: "Cloudflare Tunnel" },
+    { id: "promote", x: col(0), y: 200, label: "Promote", sub: "dev → main", kind: "start" },
+    { id: "prod", x: col(1), y: 200, label: "PROD deploy", sub: "env gate · compose", kind: "ai" },
+    { id: "health", x: col(2), y: 200, label: "Health check", sub: "container state" },
+    { id: "release", x: col(3), y: 200, label: "Release PR", sub: "release-please" },
+    { id: "tag", x: col(4), y: 200, label: "Tag + back-merge", sub: "vX.Y.Z · snapshot", w: 132, kind: "end" },
+  ],
+  edges: [
+    { from: "branch", to: "flyway" },
+    { from: "flyway", to: "merge" },
+    { from: "merge", to: "image" },
+    { from: "image", to: "dev" },
+    { from: "promote", to: "prod" },
+    { from: "prod", to: "health" },
+    { from: "health", to: "release" },
+    { from: "release", to: "tag" },
   ],
 };
 
