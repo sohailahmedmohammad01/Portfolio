@@ -3,6 +3,7 @@ import rguktLogo from "../images/rgukt-basar-logo.jpg";
 import { CoreJavaFeature, JavaStrengths } from "./CoreJava";
 
 const profileUrl = "https://www.linkedin.com/in/mohammad-sohail-ahmed/";
+const certificationsUrl = `${profileUrl}details/certifications/`;
 
 const skillGroups = [
   { icon: FiCode, title: "Languages & foundations", description: "Java first, plus the languages around it.", skills: ["Core Java (8–21)", "SQL", "Python", "JavaScript", "TypeScript", "HTML / CSS", "React"] },
@@ -40,10 +41,10 @@ export function EducationSection() {
 }
 
 const credentials = [
-  { brand: "ORACLE", type: "Professional certification", title: "Oracle Certified Associate", subtitle: "Java SE 8 Programmer", detail: "Issued July 2025", id: "102042221OCAJSE8", tone: "oracle", href: profileUrl },
-  { brand: "aws", type: "Professional certification", title: "AWS Certified", subtitle: "Cloud Practitioner", detail: "Amazon Web Services", tone: "aws" },
-  { brand: "Pregrad", type: "Course certificate", title: "Data Science", subtitle: "Course Completion Certificate", detail: "Issued October 2022 · Pregrad", tone: "pregrad", href: profileUrl },
-  { brand: "Python", type: "Course certificate", title: "Python Core", subtitle: "Programming foundations", detail: "Python Core certificate", tone: "python", href: profileUrl },
+  { brand: "ORACLE", type: "Professional certification", title: "Oracle Certified Associate", subtitle: "Java SE 8 Programmer", detail: "Issued July 2025", id: "102042221OCAJSE8", tone: "oracle", href: certificationsUrl },
+  { brand: "aws", type: "Professional certification", title: "AWS Certified", subtitle: "Cloud Practitioner", detail: "Amazon Web Services", tone: "aws", href: certificationsUrl },
+  { brand: "Pregrad", type: "Course certificate", title: "Data Science", subtitle: "Course Completion Certificate", detail: "Issued October 2022 · Pregrad", tone: "pregrad", href: certificationsUrl },
+  { brand: "Python", type: "Course certificate", title: "Python Core", subtitle: "Programming foundations", detail: "Python Core certificate", tone: "python", href: certificationsUrl },
   { brand: "NPTEL", type: "Course", title: "Blockchain", subtitle: "Blockchain and Its Applications", detail: "National Programme on Technology Enhanced Learning", tone: "nptel" },
 ];
 
