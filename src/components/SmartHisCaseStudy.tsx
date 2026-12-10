@@ -135,6 +135,13 @@ export function SmartHisCaseStudy() {
       <div className="system-footer"><FiCheck aria-hidden="true" />ABDM ABHA · Multi-tenant · Role-scoped · Continuously delivered</div>
     </div>
 
+    <div className="his-stack">{stackGroups.map((group) => <div key={group.label}>
+      <span>{group.label}</span><ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
+    </div>)}</div>
+
+    <details className="his-deep">
+      <summary><span className="his-deep-more">Show the {modules.length} modules and {deepDives.length} engineering deep dives</span><span className="his-deep-less">Hide the modules and deep dives</span><FiChevronDown aria-hidden="true" /></summary>
+
     <div className="his-modules">
       <span className="his-label">HOSPITAL MODULES</span>
       <ul>{modules.map((module) => <li key={module.name}><strong>{module.name}</strong><span>{module.note}</span></li>)}</ul>
@@ -156,9 +163,6 @@ export function SmartHisCaseStudy() {
         </section>;
       })}
     </div>
-
-    <div className="his-stack">{stackGroups.map((group) => <div key={group.label}>
-      <span>{group.label}</span><ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
-    </div>)}</div>
+    </details>
   </article>;
 }

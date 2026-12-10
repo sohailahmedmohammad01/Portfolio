@@ -3,6 +3,9 @@ import { FiArrowDown, FiArrowRight, FiArrowUpRight, FiAward, FiCheck, FiCpu, FiD
 import portrait from "./images/sohail-professional-portrait.webp";
 import awardMoment from "./images/cjss-award-moment.jpg";
 import phoenixAward from "./images/cjss-phoenix-award.jpg";
+import annualMeetSession from "./images/cjss-cag-annual-meet-session.jpg";
+import annualMeetHall from "./images/cjss-cag-annual-meet-hall.jpg";
+import trexAiTitleSlide from "./images/trex-ai-summit-title-slide.jpg";
 import { CredentialsSection, EducationSection, SkillsSection } from "./components/ProfileDetails";
 import { FlowDiagram } from "./components/FlowDiagram";
 import { BrandMark } from "./components/BrandMark";
@@ -76,7 +79,7 @@ function Hero() {
       <div className="eyebrow"><span className="eyebrow-line" /> CORE JAVA · BACKEND SOFTWARE ENGINEER</div>
       <h1>Mohammad<br /><em>Sohail Ahmed.</em></h1>
       <p className="hero-role">Engineering dependable systems.<br />Exploring intelligent possibilities.</p>
-      <p className="hero-intro">Core Java and Spring Boot engineer with nearly three years of building web applications and REST / GraphQL web services for Changi Airport Group — from design and testing to performance tuning and production support. Based in Hyderabad, with hands-on experience in RAG and multi-agent AI systems.</p>
+      <p className="hero-intro">Core Java and Spring Boot engineer with three years of building web applications and REST / GraphQL web services for Changi Airport Group — from design and testing to performance tuning and production support. Based in Hyderabad, with hands-on experience in RAG and multi-agent AI systems.</p>
       <div className="hero-specialties"><span>CORE JAVA</span><i /><span>WEB SERVICES</span><i /><span>AVIATION DOMAIN</span><i /><span>APPLIED AI</span></div>
       <div className="hero-actions">
         <a className="button button-dark" href="#work">Explore my work <FiArrowRight aria-hidden="true" /></a>
@@ -152,6 +155,7 @@ const experience = [
       title: "TREX AI — Product Catalogue Enrichment Platform",
       subtitle: "An AI microservice with merchant and operator product workflows.",
       metrics: [{ value: "100,000+", label: "products enriched" }, { value: "70–80%", label: "less manual catalogue QA" }],
+      showcase: { title: "Showcased at the CJSS × CAG Annual Meet & AI Summit · Nov 2026", text: "Built single-handedly, then presented and demoed live to Changi Airport Group business stakeholders and the PMO. Approved for extension." },
       spec: trexAiFlow,
       points: [
         "Designed and delivered an AI-driven product enrichment flow that helps merchants improve catalogue content (names, descriptions, category attributes) before create/update, with human-in-the-loop review and field-level acceptance.",
@@ -216,6 +220,8 @@ function Experience() {
             <strong>{role.innovation.title}</strong>
             <p className="innovation-subtitle">{role.innovation.subtitle}</p>
             <div className="innovation-metrics" aria-label="TREX AI impact">{role.innovation.metrics.map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}</div>
+            <p className="innovation-showcase"><FiAward aria-hidden="true" /><span><strong>{role.innovation.showcase.title}</strong>{role.innovation.showcase.text}</span></p>
+            <figure className="innovation-slide"><img src={trexAiTitleSlide} alt="Title slide of the TREX AI presentation: smarter product listings, built into TREX, with context in, relevant suggestions out, and people staying in control" width="1200" height="619" loading="lazy" /><figcaption>TREX AI  /  TITLE SLIDE FROM THE AI SUMMIT PRESENTATION</figcaption></figure>
             <FlowDiagram spec={role.innovation.spec} className="innovation-flow" />
             <ul className="innovation-points">{role.innovation.points.map((point) => <li key={point}>{point}</li>)}</ul>
             <div className="innovation-stack">{role.innovation.stackGroups.map((group) => <div key={group.label}>
@@ -295,14 +301,22 @@ function Recognition() {
         <p className="recognition-lead">Alhamdulillah — I&apos;m grateful to receive Best Employee recognition at CJSS Technologies for my contribution to AI innovation and client projects.</p>
         <p>The award reflects the guidance, trust, and collaboration of the leadership, managers, mentors, and teammates I&apos;ve learned from. Every challenge and review has helped me grow as an engineer.</p>
         <p>It motivates me to keep experimenting, learning, and creating meaningful impact for CJSS and its clients.</p>
-        <div className="recognition-contributions"><span>CLIENT DELIVERY</span><span>DOCUSIGN INTEGRATION</span><span>RAG SOLUTIONS</span><span>MULTI-AGENT ORCHESTRATION</span></div>
+        <div className="recognition-contributions"><span>CLIENT DELIVERY</span><span>TREX AI</span><span>DOCUSIGN INTEGRATION</span><span>RAG SOLUTIONS</span><span>MULTI-AGENT ORCHESTRATION</span></div>
         <div className="client-recognition"><span className="mini-label">CLIENT RECOGNITION · CHANGI AIRPORT GROUP</span><h3>DocuSign Merchant Onboarding</h3><p>Recognized by Changi Airport Group for single-handedly delivering the DocuSign digital-signature onboarding flow for TREX, which has onboarded 200+ merchants through digitized, pre-populated merchant agreements.</p></div>
+        <div className="client-recognition"><span className="mini-label">CLIENT RECOGNITION · CJSS × CAG ANNUAL MEET & AI SUMMIT · NOV 2026</span><h3>TREX AI — approved for extension</h3><p>Presented the TREX AI implementation journey, which I built single-handedly, at the CJSS × Changi Airport Group Annual Meet & AI Summit. I demoed it live to business stakeholders and the PMO. The work was well received, and CAG approved extending TREX AI.</p></div>
         <a className="text-link award-certificate-link" href={phoenixAward} target="_blank" rel="noreferrer">View award & certificate <FiArrowUpRight aria-hidden="true" /></a>
         <div className="award-credit">MOHAMMAD SOHAIL AHMED <span>·</span> CJSS TECHNOLOGIES</div>
       </div>
       <div className="recognition-photos">
         <figure className="award-main-photo"><img src={phoenixAward} alt="CJSS Technologies Phoenix Award and certificate of excellence awarded to Mohammad Sohail Ahmed" loading="lazy" /><figcaption>BEST EMPLOYEE PHOENIX AWARD · 2026</figcaption></figure>
         <figure className="award-moment-photo"><div className="award-moment-crop"><img src={awardMoment} alt="Mohammad Sohail Ahmed receiving the CJSS recognition award with colleagues" loading="lazy" /></div><figcaption>A SHARED MOMENT AT CJSS</figcaption></figure>
+      </div>
+    </div>
+    <div className="shell annual-meet">
+      <div className="annual-meet-head"><span>CJSS × CAG ANNUAL MEET & AI SUMMIT · NOV 2026</span><i /></div>
+      <div className="annual-meet-photos">
+        <figure><img src={annualMeetSession} alt="A presentation in progress at the CJSS and Changi Airport Group Annual Meet and AI Summit, seen from the back of the hall" width="1200" height="800" loading="lazy" /><figcaption>A SESSION IN PROGRESS</figcaption></figure>
+        <figure><img src={annualMeetHall} alt="Everyone attending the CJSS and Changi Airport Group Annual Meet and AI Summit, gathered in the event hall" width="1200" height="800" loading="lazy" /><figcaption>THE FULL ANNUAL MEET</figcaption></figure>
       </div>
     </div>
   </section>;

@@ -1,7 +1,7 @@
 import { FiCheckCircle, FiCpu, FiDatabase, FiGitBranch, FiLayers, FiShield, FiTool, FiUsers, FiZap } from "react-icons/fi";
 
 const stats = [
-  { value: "~3 yrs", label: "Java web applications & web services" },
+  { value: "3 yrs", label: "Java web applications & web services" },
   { value: "OCA", label: "Oracle Certified Java SE 8 Programmer" },
   { value: "200+", label: "merchants onboarded through a Java flow I own" },
   { value: "Aviation", label: "domain: Changi Airport Group platforms" },
@@ -33,7 +33,7 @@ export function CoreJavaFeature() {
         <span className="java-feature-label"><FiCpu aria-hidden="true" />PRIMARY LANGUAGE</span>
         <h3 id="java-title">Core Java, from fundamentals to production.</h3>
       </div>
-      <p>Nearly three years of building Java web applications and web services for Changi Airport Group, grounded in object-oriented design, modern Java, and clean, testable code.</p>
+      <p>Three years of building Java web applications and web services for Changi Airport Group, grounded in object-oriented design, modern Java, and clean, testable code.</p>
     </div>
 
     <div className="java-stats" aria-label="Java at a glance">{stats.map((stat) => <div key={stat.value}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}</div>

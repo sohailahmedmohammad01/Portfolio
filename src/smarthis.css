@@ -46,3 +46,14 @@
 @media(max-width:1050px){.his-modules ul{grid-template-columns:repeat(3,minmax(0,1fr))}.his-stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){.his-intro{grid-template-columns:1fr;gap:24px}.his-modules ul{grid-template-columns:repeat(2,minmax(0,1fr))}.his-dive-points{grid-template-columns:1fr}}
 @media(max-width:520px){.his-dive{padding:20px 16px}.his-modules ul,.his-stack{grid-template-columns:1fr}.his-highlights strong{font-size:22px}}
+
+/* Collapsed modules + deep dives, so recruiters see the summary first. */
+.his-deep{margin-top:22px;border-top:1px solid var(--line)}
+.his-deep>summary{display:inline-flex;align-items:center;gap:8px;margin:18px 0 4px;padding:11px 18px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;list-style:none;transition:border-color .2s,background .2s}
+.his-deep>summary::-webkit-details-marker{display:none}
+.his-deep>summary:hover{border-color:var(--gold);background:var(--wash)}
+.his-deep>summary svg{transition:transform .2s;color:var(--gold)}
+.his-deep[open]>summary svg{transform:rotate(180deg)}
+.his-deep>summary .his-deep-less,.his-deep[open]>summary .his-deep-more{display:none}
+.his-deep[open]>summary .his-deep-less{display:inline}
+.his-deep[open]>summary{margin-bottom:22px}
