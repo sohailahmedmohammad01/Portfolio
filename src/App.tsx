@@ -7,7 +7,7 @@ import annualMeetSession from "./images/cjss-cag-annual-meet-session.jpg";
 import annualMeetHall from "./images/cjss-cag-annual-meet-hall.jpg";
 import trexAiTitleSlide from "./images/trex-ai-summit-title-slide.jpg";
 import { CredentialsSection, EducationSection, SkillsSection } from "./components/ProfileDetails";
-import { FlowDiagram } from "./components/FlowDiagram";
+import { FlowDiagram, type FlowSpec } from "./components/FlowDiagram";
 import { BrandMark } from "./components/BrandMark";
 import { SmartHisCaseStudy } from "./components/SmartHisCaseStudy";
 import { docusignFlow, ragFlow, sapBcrsFlow, trexAiFlow, zaiqaFlow } from "./diagrams";
@@ -213,12 +213,19 @@ const work = {
     number: "01",
     label: "INDEPENDENT PROJECT  /  APPLIED AI",
     title: "Multi-Agent RAG Platform",
-    description: "An assistant that answers questions from your documents. It ingests and embeds them, retrieves the right passages, and routes each question to a specialized agent.",
-    detail: "Built with Spring Boot and FastAPI, using Gemini embeddings, Qdrant vector search with metadata filters, and role-based access control.",
-    tools: ["SPRING BOOT", "FASTAPI", "QDRANT", "GEMINI"],
+    description: "A document assistant that answers only from what your role is allowed to read. HR uploads a file and chooses the roles. Each question is then answered from those documents by a company, HR, finance, or engineering agent, with its source.",
+    detail: "The role comes from a signed token, and the filter runs inside the vector search, so restricted text never reaches the model. It reads PDF, Word, PowerPoint, Excel, scans, and text in pictures. It runs on free local models and supports Gemini.",
+    tools: ["SPRING BOOT", "FASTAPI", "QDRANT", "HYBRID SEARCH", "RERANKING", "OCR", "JWT", "GITHUB ACTIONS"],
+    results: [
+      { value: "95%", label: "right passage in the top 5 · 500 questions, 456 pages" },
+      { value: "0", label: "restricted passages returned in 6,700 checked" },
+      { value: "98%", label: "of words read correctly from poor scans" },
+      { value: "0.36 s", label: "typical search time on 456 pages" },
+    ],
+    repo: "https://github.com/sohailahmedmohammad01/role-aware-rag",
     system: "system-01",
     spec: ragFlow,
-    footer: "Context-aware · Access-controlled",
+    footer: "Role-filtered search · Cited answers · Refuses weak matches",
   },
   zaiqa: {
     number: "03",
@@ -233,7 +240,25 @@ const work = {
   },
 };
 
-function WorkCard({ project }: { project: (typeof work)[keyof typeof work] }) {
+type Project = {
+  number: string;
+  label: string;
+  title: string;
+  description: string;
+  detail: string;
+  tools: string[];
+  system: string;
+  spec: FlowSpec;
+  footer: string;
+  results?: { value: string; label: string }[];
+  repo?: string;
+};
+
+function WorkCard({ project }: { project: Project }) {
+  const body = <div className="work-card-body">
+    <h3>{project.title}</h3><p>{project.description}</p><p className="work-detail">{project.detail}</p>
+    {project.repo && <a className="work-repo" href={project.repo} target="_blank" rel="noreferrer">View code and test results on GitHub <FiExternalLink aria-hidden="true" /></a>}
+  </div>;
   return <article className="work-card work-card-featured">
     <div className="work-card-top"><span>{project.label}</span><span className="work-card-number">{project.number}</span></div>
     <div className={"project-system " + project.system}>
@@ -241,7 +266,9 @@ function WorkCard({ project }: { project: (typeof work)[keyof typeof work] }) {
       <FlowDiagram spec={project.spec} className="system-diagram" />
       <div className="system-footer"><FiCheck aria-hidden="true" />{project.footer}</div>
     </div>
-    <div className="work-card-body"><h3>{project.title}</h3><p>{project.description}</p><p className="work-detail">{project.detail}</p></div>
+    {project.results ? <div className="his-intro work-intro">{body}
+      <ul className="his-highlights" aria-label={`${project.title} results`}>{project.results.map((result) => <li key={result.label}><strong>{result.value}</strong><span>{result.label}</span></li>)}</ul>
+    </div> : body}
     <div className="work-card-bottom">{project.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
   </article>;
 }

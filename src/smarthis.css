@@ -57,3 +57,8 @@
 .his-deep>summary .his-deep-less,.his-deep[open]>summary .his-deep-more{display:none}
 .his-deep[open]>summary .his-deep-less{display:inline}
 .his-deep[open]>summary{margin-bottom:22px}
+
+/* The RAG card reuses the two-column intro and the highlight boxes. */
+.work-intro{margin:0}
+.work-repo{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;color:var(--ink);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.work-repo:hover{color:var(--gold)}
