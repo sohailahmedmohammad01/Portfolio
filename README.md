@@ -13,7 +13,9 @@ npm run dev
 
 ```sh
 npm run lint
-npm run build
+npm run build:pages
 ```
 
-The downloadable résumé is in `public/docs/Mohammad_Sohail_Ahmed_Resume.pdf`. The photographs in `src/images` were provided for this portfolio.
+`build:pages` is the GitHub Pages build. It also writes the rendered page into `dist/index.html`, so search engines see the content without running JavaScript.
+
+The downloadable résumé is in `public/docs/Mohammad_Sohail_Ahmed_Resume.pdf`. Edit `docs/resume.html`, then print it to that PDF. The photographs in `src/images` were provided for this portfolio.
