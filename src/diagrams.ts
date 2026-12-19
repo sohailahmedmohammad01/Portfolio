@@ -2,8 +2,6 @@ import type { FlowSpec } from "./components/FlowDiagram";
 
 /** Column x positions for 124px-wide nodes with a 28px gap. */
 const col = (i: number) => 75 + i * 152;
-/** Column x positions for compact 112px-wide nodes used in half-width cards. */
-const tight = (i: number) => 62 + i * 136;
 
 export const trexAiFlow: FlowSpec = {
   width: 776,
@@ -105,26 +103,32 @@ export const zaiqaFlow: FlowSpec = {
 };
 
 export const ragFlow: FlowSpec = {
-  width: 532,
+  width: 912,
   height: 206,
-  ariaLabel: "Multi-agent RAG: documents are embedded with Gemini into Qdrant; questions go through an agent router and access-filtered retrieval to a grounded answer",
-  lanes: [{ y: 22, label: "INGEST" }, { y: 138, label: "QUERY" }],
+  ariaLabel: "Role-aware RAG: HR uploads a file and picks roles, text is extracted with OCR for pictures, then embedded into Qdrant with the allowed roles. A question goes through the Spring Boot gateway and token check to a role-filtered hybrid search, a reranker, and an agent that answers with its source",
+  lanes: [{ y: 22, label: "ADD A DOCUMENT" }, { y: 138, label: "ASK A QUESTION" }],
   nodes: [
-    { id: "docs", x: tight(0), y: 56, w: 112, label: "Documents", sub: "upload · parse", kind: "start" },
-    { id: "embed", x: tight(1), y: 56, w: 112, label: "Embeddings", sub: "Gemini" },
-    { id: "qdrant", x: tight(2), y: 56, w: 112, label: "Qdrant", sub: "vectors + meta", kind: "ai" },
-    { id: "question", x: tight(0), y: 172, w: 112, label: "Question", sub: "user query", kind: "start" },
-    { id: "agents", x: tight(1), y: 172, w: 112, label: "Agent router", sub: "specialist agents" },
-    { id: "retrieve", x: tight(2), y: 172, w: 112, label: "Retrieval", sub: "RBAC filters" },
-    { id: "answer", x: tight(3), y: 172, w: 112, label: "Answer", sub: "grounded", kind: "end" },
+    { id: "upload", x: col(0), y: 56, label: "Upload", sub: "HR picks roles", kind: "start" },
+    { id: "read", x: col(1), y: 56, label: "Read file", sub: "text + OCR" },
+    { id: "embed", x: col(2), y: 56, label: "Embed", sub: "chunk by chunk" },
+    { id: "qdrant", x: col(3), y: 56, label: "Qdrant", sub: "vectors + roles", kind: "ai" },
+    { id: "question", x: col(0), y: 172, label: "Question", sub: "signed-in user", kind: "start" },
+    { id: "gateway", x: col(1), y: 172, label: "Spring Boot", sub: "signs JWT role" },
+    { id: "verify", x: col(2), y: 172, label: "FastAPI", sub: "verifies token" },
+    { id: "search", x: col(3), y: 172, label: "Hybrid search", sub: "role-filtered", kind: "ai" },
+    { id: "rerank", x: col(4), y: 172, label: "Rerank", sub: "refuse if weak" },
+    { id: "answer", x: col(5), y: 172, label: "Agent answer", sub: "with its source", kind: "end" },
   ],
   edges: [
-    { from: "docs", to: "embed" },
+    { from: "upload", to: "read" },
+    { from: "read", to: "embed" },
     { from: "embed", to: "qdrant" },
-    { from: "qdrant", to: "retrieve", route: "v", dashed: true, label: "semantic search" },
-    { from: "question", to: "agents" },
-    { from: "agents", to: "retrieve" },
-    { from: "retrieve", to: "answer" },
+    { from: "qdrant", to: "search", route: "v", dashed: true, label: "allowed only" },
+    { from: "question", to: "gateway" },
+    { from: "gateway", to: "verify" },
+    { from: "verify", to: "search" },
+    { from: "search", to: "rerank" },
+    { from: "rerank", to: "answer" },
   ],
 };
 
