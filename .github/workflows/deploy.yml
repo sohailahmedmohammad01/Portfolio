@@ -35,7 +35,7 @@ jobs:
         run: npm run lint
 
       - name: Build project
-        run: npx tsc -b && npx vite build --mode github-pages
+        run: npm run build:pages
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

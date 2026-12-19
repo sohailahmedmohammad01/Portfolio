@@ -254,23 +254,3 @@ export const hisReleaseFlow: FlowSpec = {
     { from: "release", to: "tag" },
   ],
 };
-
-export const releaseFlow: FlowSpec = {
-  width: 760,
-  height: 150,
-  ariaLabel: "Biweekly release flow: Jira sprint, DEV, QA, business sign-off, then PROD deployment, with requirements and release notes kept in Confluence",
-  nodes: [
-    { id: "sprint", x: col(0), y: 46, label: "Sprint", sub: "Jira · 2 weeks", kind: "start" },
-    { id: "dev", x: col(1), y: 46, label: "DEV", sub: "build + unit tests" },
-    { id: "qa", x: col(2), y: 46, label: "QA", sub: "regression testing" },
-    { id: "signoff", x: col(3), y: 46, label: "Business sign-off", sub: "stakeholder approval", w: 132, kind: "ai" },
-    { id: "prod", x: col(4), y: 46, label: "PROD", sub: "biweekly release", kind: "end" },
-  ],
-  edges: [
-    { from: "sprint", to: "dev" },
-    { from: "dev", to: "qa" },
-    { from: "qa", to: "signoff" },
-    { from: "signoff", to: "prod" },
-    { from: "sprint", to: "prod", route: "below", depth: 40, dashed: true, label: "requirements → release notes in Confluence" },
-  ],
-};
