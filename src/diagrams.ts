@@ -105,7 +105,7 @@ export const zaiqaFlow: FlowSpec = {
 export const ragFlow: FlowSpec = {
   width: 912,
   height: 206,
-  ariaLabel: "Role-aware RAG: HR uploads a file and picks roles, text is extracted with OCR for pictures, then embedded into Qdrant with the allowed roles. A question goes through the Spring Boot gateway and token check to a role-filtered hybrid search, a reranker, and an agent that answers with its source",
+  ariaLabel: "Role-aware RAG: HR uploads a file and picks roles, text is extracted with OCR for pictures, then embedded into Qdrant with the allowed roles. A question goes through the Spring Boot gateway and token check to a role-filtered hybrid search, a reranker, and an answer with its source. Weak matches get a warning or a refusal",
   lanes: [{ y: 22, label: "ADD A DOCUMENT" }, { y: 138, label: "ASK A QUESTION" }],
   nodes: [
     { id: "upload", x: col(0), y: 56, label: "Upload", sub: "HR picks roles", kind: "start" },
@@ -116,8 +116,8 @@ export const ragFlow: FlowSpec = {
     { id: "gateway", x: col(1), y: 172, label: "Spring Boot", sub: "signs JWT role" },
     { id: "verify", x: col(2), y: 172, label: "FastAPI", sub: "verifies token" },
     { id: "search", x: col(3), y: 172, label: "Hybrid search", sub: "role-filtered", kind: "ai" },
-    { id: "rerank", x: col(4), y: 172, label: "Rerank", sub: "refuse if weak" },
-    { id: "answer", x: col(5), y: 172, label: "Agent answer", sub: "with its source", kind: "end" },
+    { id: "rerank", x: col(4), y: 172, label: "Rerank", sub: "scores each match" },
+    { id: "answer", x: col(5), y: 172, label: "Answer", sub: "cites or refuses", kind: "end" },
   ],
   edges: [
     { from: "upload", to: "read" },
