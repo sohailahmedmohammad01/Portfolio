@@ -76,11 +76,11 @@ function Header() {
 function Hero() {
   return <section className="hero-section" id="top"><div className="hero shell">
     <div className="hero-copy">
-      <div className="eyebrow"><span className="eyebrow-line" /> BACKEND SOFTWARE ENGINEER · AI SYSTEMS</div>
+      <div className="eyebrow"><span className="eyebrow-line" /> BACKEND ENGINEER · AI & LLM SYSTEMS</div>
       <h1>Mohammad<br /><em>Sohail Ahmed.</em></h1>
-      <p className="hero-role">Dependable Java and Python backends.<br />AI with measurable results.</p>
-      <p className="hero-intro">I build backend services for Changi Airport Group with Java, Spring Boot, Python, and AWS. My AI platform, TREX AI, has enriched 100,000+ products and cut manual catalogue checks by 70–80%. Three years of experience, based in Hyderabad.</p>
-      <div className="hero-specialties"><span>JAVA</span><i /><span>PYTHON</span><i /><span>AWS</span><i /><span>LLM & RAG</span></div>
+      <p className="hero-role">AI systems with measurable results.<br />Dependable Java and Python backends.</p>
+      <p className="hero-intro">I build AI and backend services for Changi Airport Group with Python, Java, Spring Boot, and AWS. My LLM platform, TREX AI, has enriched 100,000+ products and cut manual catalogue checks by 70–80%. Three years of experience, based in Hyderabad.</p>
+      <div className="hero-specialties"><span>LLM & RAG</span><i /><span>PYTHON</span><i /><span>JAVA</span><i /><span>AWS</span></div>
       <div className="hero-actions">
         <a className="button button-dark" href="#work">Explore my work <FiArrowRight aria-hidden="true" /></a>
         <a className="button button-text" href={resumeHref} download={resumeFile}>Download résumé <FiDownload aria-hidden="true" /></a>
@@ -108,12 +108,12 @@ function About() {
     <div className="shell">
       <div className="about-grid">
         <div className="about-intro">
-          <SectionHeading number="01" eyebrow="ABOUT ME" title="Backend engineering, with AI that earns its place." />
+          <SectionHeading number="01" eyebrow="ABOUT ME" title="AI that earns its place, on solid backends." />
           <p className="large-copy">I like AI features that people can check, control, and measure.</p>
         </div>
         <div className="about-content">
           <p>At CJSS Technologies, I work on TREX, Changi Airport Group&apos;s marketplace platform. I built its AI enrichment service and its DocuSign merchant onboarding, and I lead the TREX side of Singapore&apos;s Beverage Container Return Scheme.</p>
-          <p>Outside client work, I built a multi-agent RAG platform and SmartHIS, a multi-tenant hospital system connected to India&apos;s national health ID. I&apos;m now building Zaiqa, a platform for hotels and restaurants.</p>
+          <p>Outside client work, I built a role-aware RAG platform and SmartHIS, a multi-tenant hospital system connected to India&apos;s national health ID. I&apos;m now building Zaiqa, a platform for hotels and restaurants.</p>
         </div>
       </div>
     </div>
@@ -212,8 +212,8 @@ const work = {
   rag: {
     number: "01",
     label: "INDEPENDENT PROJECT  /  APPLIED AI",
-    title: "Multi-Agent RAG Platform",
-    description: "A document assistant that answers only from what your role is allowed to read. HR uploads a file and chooses the roles. Each question is then answered from those documents by a company, HR, finance, or engineering agent, with its source.",
+    title: "Role-Aware RAG Platform",
+    description: "A document assistant that answers only from what your role is allowed to read. HR uploads a file and chooses the roles. Each question is then answered from those documents, with its source.",
     detail: "The role comes from a signed token, and the filter runs inside the vector search, so restricted text never reaches the model. It reads PDF, Word, PowerPoint, Excel, scans, and text in pictures. It runs on free local models and supports Gemini.",
     tools: ["SPRING BOOT", "FASTAPI", "QDRANT", "HYBRID SEARCH", "RERANKING", "OCR", "JWT", "GITHUB ACTIONS"],
     results: [
@@ -225,7 +225,7 @@ const work = {
     repo: "https://github.com/sohailahmedmohammad01/role-aware-rag",
     system: "system-01",
     spec: ragFlow,
-    footer: "Role-filtered search · Cited answers · Refuses weak matches",
+    footer: "Role-filtered search · Cited answers · Warns or refuses on weak matches",
   },
   zaiqa: {
     number: "03",

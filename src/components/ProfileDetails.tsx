@@ -5,7 +5,7 @@ const profileUrl = "https://www.linkedin.com/in/mohammad-sohail-ahmed/";
 const certificationsUrl = `${profileUrl}details/certifications/`;
 
 const skillGroups = [
-  { icon: FiCpu, title: "AI & LLM systems", description: "Grounded answers, with people in control.", skills: ["RAG", "LLM Routing", "Embeddings", "Vector Search", "Qdrant", "Multi-Agent Systems", "OpenAI", "Gemini", "AWS Bedrock"] },
+  { icon: FiCpu, title: "AI & LLM systems", description: "Grounded answers, with people in control.", skills: ["RAG", "LLM Routing", "Embeddings", "Vector Search", "Qdrant", "LLM Evaluation", "OpenAI", "Gemini", "AWS Bedrock"] },
   { icon: FiLayers, title: "Backend engineering", description: "Secure services and maintainable APIs.", skills: ["Spring Boot", "Spring Security", "Spring Modulith", "JPA / Hibernate", "FastAPI", "REST APIs", "GraphQL", "Microservices", "JWT / RBAC", "Okta"] },
   { icon: FiCode, title: "Languages", description: "Java first. Oracle certified.", skills: ["Java (8–21)", "Python", "SQL", "TypeScript", "JavaScript", "React"] },
   { icon: FiCloud, title: "Cloud & data", description: "Serverless workflows and dependable data layers.", skills: ["AWS Lambda", "AppSync", "ECS", "EC2", "S3", "CloudWatch", "DynamoDB", "PostgreSQL", "MySQL", "Flyway"] },
