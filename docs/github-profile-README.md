@@ -12,6 +12,7 @@ Hyderabad, India · Software Engineer at CJSS Technologies, building for Changi 
 - **DocuSign merchant onboarding**: I designed and delivered it end to end. 200+ merchants have onboarded through it, and Changi Airport Group recognized the work.
 - **BCRS**: TREX lead for Singapore's Beverage Container Return Scheme across all Changi merchants.
 - **[Role-Aware RAG](https://github.com/sohailahmedmohammad01/role-aware-rag)**: a document assistant that answers only from what a role may read. The right passage is in the top 5 for 95% of 500 questions over 456 pages.
+- **[AI Order Support Agent](https://github.com/sohailahmedmohammad01/order-support-agent)**: an agent that prepares refunds, while Java code applies the policy and a person approves. It passed 39 of 50 unseen test requests, and no refund was paid without a person.
 - **SmartHIS**: a multi-tenant hospital information system with ABDM ABHA integration, Twilio WhatsApp notifications and GitHub Actions CI/CD.
 - **Zaiqa** (building now): a hospitality operations platform built as a Spring Modulith modular monolith.
 
@@ -19,7 +20,7 @@ Hyderabad, India · Software Engineer at CJSS Technologies, building for Changi 
 
 `Java 8–21` `Spring Boot` `Spring Security` `JPA / Hibernate` `REST` `GraphQL` `Microservices`
 `AWS Lambda · AppSync · ECS · DynamoDB` `PostgreSQL` `Flyway` `SAP Commerce Cloud`
-`Python · FastAPI` `RAG · Qdrant` `Docker` `GitHub Actions` `JUnit · Mockito`
+`Python · FastAPI` `RAG · Qdrant` `LangGraph · MCP` `Docker` `GitHub Actions` `JUnit · Mockito`
 
 ## Recognition
 

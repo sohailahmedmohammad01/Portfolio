@@ -113,7 +113,7 @@ const stackGroups = [
 
 export function SmartHisCaseStudy() {
   return <article className="work-card work-card-featured his-case" id="smarthis">
-    <div className="work-card-top"><span>CASE STUDY  /  HEALTHCARE  ·  MULTI-TENANT HIS</span><span className="work-card-number">02</span></div>
+    <div className="work-card-top"><span>CASE STUDY  /  HEALTHCARE  ·  MULTI-TENANT HIS</span><span className="work-card-number">03</span></div>
 
     <div className="his-intro">
       <div className="work-card-body">

@@ -132,6 +132,34 @@ export const ragFlow: FlowSpec = {
   ],
 };
 
+export const agentFlow: FlowSpec = {
+  width: 912,
+  height: 206,
+  ariaLabel: "AI order support agent: a customer's message goes to a LangGraph agent. A refund request passes a second check against the customer's own words, then the Java service applies the policy and sets the amount, and the request waits until a support lead approves or rejects it. An approved refund is paid once. Every reply is compared with the database before the customer sees it",
+  lanes: [{ y: 22, label: "ASK FOR A REFUND" }, { y: 138, label: "EVERY REPLY" }],
+  nodes: [
+    { id: "message", x: col(0), y: 56, label: "Message", sub: "signed-in customer", kind: "start" },
+    { id: "agent", x: col(1), y: 56, label: "AI agent", sub: "LangGraph", kind: "ai" },
+    { id: "words", x: col(2), y: 56, label: "Second check", sub: "customer's words", kind: "ai" },
+    { id: "policy", x: col(3), y: 56, label: "Java via MCP", sub: "policy + amount" },
+    { id: "waiting", x: col(4), y: 56, label: "Refund waits", sub: "agent pauses" },
+    { id: "lead", x: col(5), y: 56, label: "Support lead", sub: "approve / reject", kind: "end" },
+    { id: "verify", x: col(1), y: 172, label: "Reply check", sub: "against database" },
+    { id: "reply", x: col(2), y: 172, label: "Reply", sub: "or the records", kind: "end" },
+    { id: "pay", x: col(5), y: 172, label: "Pay once", sub: "by the Java code" },
+  ],
+  edges: [
+    { from: "message", to: "agent" },
+    { from: "agent", to: "words" },
+    { from: "words", to: "policy" },
+    { from: "policy", to: "waiting" },
+    { from: "waiting", to: "lead" },
+    { from: "agent", to: "verify", route: "v", label: "draft" },
+    { from: "verify", to: "reply" },
+    { from: "lead", to: "pay", route: "v", dashed: true, label: "approved" },
+  ],
+};
+
 export const smartHisFlow: FlowSpec = {
   width: 912,
   height: 204,

@@ -10,7 +10,7 @@ import { CredentialsSection, EducationSection, SkillsSection } from "./component
 import { FlowDiagram, type FlowSpec } from "./components/FlowDiagram";
 import { BrandMark } from "./components/BrandMark";
 import { SmartHisCaseStudy } from "./components/SmartHisCaseStudy";
-import { docusignFlow, ragFlow, sapBcrsFlow, trexAiFlow, zaiqaFlow } from "./diagrams";
+import { agentFlow, docusignFlow, ragFlow, sapBcrsFlow, trexAiFlow, zaiqaFlow } from "./diagrams";
 
 const resumeFile = "Mohammad_Sohail_Ahmed_Resume.pdf";
 const resumeHref = `${import.meta.env.BASE_URL}docs/${resumeFile}`;
@@ -80,7 +80,7 @@ function Hero() {
       <h1>Mohammad<br /><em>Sohail Ahmed.</em></h1>
       <p className="hero-role">AI systems with measurable results.<br />Dependable Java and Python backends.</p>
       <p className="hero-intro">I build AI and backend services for Changi Airport Group with Python, Java, Spring Boot, and AWS. My LLM platform, TREX AI, has enriched 100,000+ products and cut manual catalogue checks by 70–80%. Three years of experience, based in Hyderabad.</p>
-      <div className="hero-specialties"><span>LLM & RAG</span><i /><span>PYTHON</span><i /><span>JAVA</span><i /><span>AWS</span></div>
+      <div className="hero-specialties"><span>AI AGENTS & RAG</span><i /><span>PYTHON</span><i /><span>JAVA</span><i /><span>AWS</span></div>
       <div className="hero-actions">
         <a className="button button-dark" href="#work">Explore my work <FiArrowRight aria-hidden="true" /></a>
         <a className="button button-text" href={resumeHref} download={resumeFile}>Download résumé <FiDownload aria-hidden="true" /></a>
@@ -113,7 +113,7 @@ function About() {
         </div>
         <div className="about-content">
           <p>At CJSS Technologies, I work on TREX, Changi Airport Group&apos;s marketplace platform. I built its AI enrichment service and its DocuSign merchant onboarding, and I lead the TREX side of Singapore&apos;s Beverage Container Return Scheme.</p>
-          <p>Outside client work, I built a role-aware RAG platform and SmartHIS, a multi-tenant hospital system connected to India&apos;s national health ID. I&apos;m now building Zaiqa, a platform for hotels and restaurants.</p>
+          <p>Outside client work, I built a role-aware RAG platform, an AI support agent that needs a person to approve every refund, and SmartHIS, a multi-tenant hospital system connected to India&apos;s national health ID. I&apos;m now building Zaiqa, a platform for hotels and restaurants.</p>
         </div>
       </div>
     </div>
@@ -227,8 +227,26 @@ const work = {
     spec: ragFlow,
     footer: "Role-filtered search · Cited answers · Warns or refuses on weak matches",
   },
+  agent: {
+    number: "02",
+    label: "INDEPENDENT PROJECT  /  AI AGENTS",
+    title: "AI Order Support Agent",
+    description: "An AI agent for a made-up online shop. It answers order questions and prepares refunds. The AI can only ask for a refund: Java code applies the policy and sets the amount, and a person approves it.",
+    detail: "The customer comes from a signed token, so the AI can't open someone else's orders, and it has no tool for approving or paying. A second check compares each refund request with the customer's own words, and every reply is compared with the database. It runs on a free local model.",
+    tools: ["PYTHON", "LANGGRAPH", "MCP", "FASTAPI", "SPRING BOOT", "SPRING AI", "OLLAMA", "GITHUB ACTIONS"],
+    results: [
+      { value: "39 / 50", label: "unseen test requests passed, with every failure documented" },
+      { value: "0", label: "refunds paid without a person in those 50 requests" },
+      { value: "0", label: "other customers' orders shown in those 50 requests" },
+      { value: "14 → 2", label: "misleading replies to 20 new trick messages, after the reply check" },
+    ],
+    repo: "https://github.com/sohailahmedmohammad01/order-support-agent",
+    system: "system-01",
+    spec: agentFlow,
+    footer: "Policy in code · Person approves · Every reply checked",
+  },
   zaiqa: {
-    number: "03",
+    number: "04",
     label: "BUILDING NOW  /  HOSPITALITY SAAS",
     title: "Zaiqa",
     description: "One system for hotels and restaurants: rooms, orders, housekeeping, inventory, billing, and reporting across branches.",
@@ -276,9 +294,10 @@ function WorkCard({ project }: { project: Project }) {
 function Work() {
   return <section className="work-section section-pad" id="work">
     <div className="shell">
-      <div className="work-top"><SectionHeading number="03" eyebrow="SELECTED WORK" title="Ideas into architecture." /><span className="work-count">THREE SELECTED PROJECTS</span></div>
+      <div className="work-top"><SectionHeading number="03" eyebrow="SELECTED WORK" title="Ideas into architecture." /><span className="work-count">FOUR SELECTED PROJECTS</span></div>
       <div className="work-grid">
         <WorkCard project={work.rag} />
+        <WorkCard project={work.agent} />
         <SmartHisCaseStudy />
         <WorkCard project={work.zaiqa} />
       </div>
