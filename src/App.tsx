@@ -223,6 +223,7 @@ const work = {
       { value: "0.36 s", label: "typical search time on 456 pages" },
     ],
     repo: "https://github.com/sohailahmedmohammad01/role-aware-rag",
+    video: { file: "role-aware-rag-demo", seconds: 49, label: "Demo: an employee is refused a salary range, and HR gets the answer" },
     system: "system-01",
     spec: ragFlow,
     footer: "Role-filtered search · Cited answers · Warns or refuses on weak matches",
@@ -241,6 +242,7 @@ const work = {
       { value: "14 → 2", label: "misleading replies to 20 new trick messages, after the reply check" },
     ],
     repo: "https://github.com/sohailahmedmohammad01/order-support-agent",
+    video: { file: "order-support-agent-demo", seconds: 51, label: "Demo: a trick message fails, then a person approves a real refund" },
     system: "system-01",
     spec: agentFlow,
     footer: "Policy in code · Person approves · Every reply checked",
@@ -270,6 +272,7 @@ type Project = {
   footer: string;
   results?: { value: string; label: string }[];
   repo?: string;
+  video?: { file: string; seconds: number; label: string };
 };
 
 function WorkCard({ project }: { project: Project }) {
@@ -287,6 +290,10 @@ function WorkCard({ project }: { project: Project }) {
     {project.results ? <div className="his-intro work-intro">{body}
       <ul className="his-highlights" aria-label={`${project.title} results`}>{project.results.map((result) => <li key={result.label}><strong>{result.value}</strong><span>{result.label}</span></li>)}</ul>
     </div> : body}
+    {project.video && <figure className="work-video">
+      <figcaption><strong>{project.video.label}</strong><span>{project.video.seconds} seconds, captions, no sound</span></figcaption>
+      <video controls playsInline preload="none" width="1920" height="1080" aria-label={project.video.label} poster={`${import.meta.env.BASE_URL}videos/${project.video.file}.webp`} src={`${import.meta.env.BASE_URL}videos/${project.video.file}.mp4`} />
+    </figure>}
     <div className="work-card-bottom">{project.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
   </article>;
 }
