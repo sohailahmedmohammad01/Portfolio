@@ -1,25 +1,25 @@
 # Hi, I'm Mohammad Sohail Ahmed 👋
 
-**Backend Engineer, AI and LLM Systems · Python · Java · Spring Boot · AWS · RAG**
-Hyderabad, India · Software Engineer at CJSS Technologies, building for Changi Airport Group
+**Software Engineer & AI Backend Developer · Java · Spring Boot · React · Python · AWS · RAG and AI Agents**
+Hyderabad, India · CJSS Technologies, building for Changi Airport Group
 
 🌐 **Portfolio:** https://sohailahmedmohammad01.github.io/Portfolio/
 💼 **LinkedIn:** https://www.linkedin.com/in/mohammad-sohail-ahmed/
 
 ## What I work on
 
-- **TREX AI**: an LLM-driven product catalogue enrichment service (OpenAI, Gemini, AWS Bedrock). It has enriched 100,000+ products and cut manual catalogue QA by 70–80%. I presented it at the CJSS × CAG Annual Meet & AI Summit (Nov 2026), and it was approved for extension.
+- **TREX AI**: an LLM-driven product catalogue enrichment service (OpenAI, Gemini, AWS Bedrock). It has enriched 100,000+ products and cut manual catalogue QA by 70–80%. I presented it at the CJSS × CAG Annual Meet & AI Summit (Nov 2026).
 - **DocuSign merchant onboarding**: I designed and delivered it end to end. 200+ merchants have onboarded through it, and Changi Airport Group recognized the work.
-- **BCRS**: TREX lead for Singapore's Beverage Container Return Scheme across all Changi merchants.
+- **BCRS**: led the TREX design of Singapore's Beverage Container Return Scheme across all Changi merchants.
 - **[Role-Aware RAG](https://github.com/sohailahmedmohammad01/role-aware-rag)**: a document assistant that answers only from what a role may read. The right passage is in the top 5 for 95% of 500 questions over 456 pages.
 - **[AI Order Support Agent](https://github.com/sohailahmedmohammad01/order-support-agent)**: an agent that prepares refunds, while Java code applies the policy and a person approves. It passed 39 of 50 unseen test requests, and no refund was paid without a person.
-- **SmartHIS**: a multi-tenant hospital information system with ABDM ABHA integration, Twilio WhatsApp notifications and GitHub Actions CI/CD.
+- **SmartHIS**: a multi-tenant hospital system I built alone from scratch, with India's national health ID (ABDM ABHA), WhatsApp notifications and GitHub Actions CI/CD.
 - **Zaiqa** (building now): a hospitality operations platform built as a Spring Modulith modular monolith.
 
 ## Tech
 
 `Java 8–21` `Spring Boot` `Spring Security` `JPA / Hibernate` `REST` `GraphQL` `Microservices`
-`AWS Lambda · AppSync · ECS · DynamoDB` `PostgreSQL` `Flyway` `SAP Commerce Cloud`
+`AWS Lambda · AppSync · ECS · DynamoDB` `PostgreSQL` `Flyway` `React · TypeScript`
 `Python · FastAPI` `RAG · Qdrant` `LangGraph · MCP` `Docker` `GitHub Actions` `JUnit · Mockito`
 
 ## Recognition
@@ -31,6 +31,6 @@ How to use this file (then delete this comment):
 1. On GitHub, create a new PUBLIC repository named exactly: sohailahmedmohammad01
 2. Tick "Add a README file", then replace its contents with everything above this comment.
 3. In your profile settings, add your name and a one-line bio, e.g.
-   "Backend engineer · Java, Spring Boot, AWS, SAP Commerce · Applied AI".
+   "Software Engineer & AI Backend Developer · Java, Spring Boot, React, Python, AWS · RAG and AI agents".
 4. Pin your best public repositories (Customize your pins on your profile page).
 -->

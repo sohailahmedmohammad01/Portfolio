@@ -4,6 +4,7 @@ import type { FlowSpec } from "./components/FlowDiagram";
 const col = (i: number) => 75 + i * 152;
 
 export const trexAiFlow: FlowSpec = {
+  steps: ["A merchant drafts a product, or an operator opens it for approval", "The LLM router picks a model and applies the guideline rules", "Images and web facts are checked", "Only meaningful changes are suggested", "The merchant accepts field by field, and the operator sees ranked findings"],
   width: 776,
   height: 250,
   ariaLabel: "TREX AI enrichment: merchant drafts and operator reviews go through a multi-provider LLM router, image and web checks, and delta suggestions, ending in field-level acceptance or severity-ranked audit findings",
@@ -30,6 +31,7 @@ export const trexAiFlow: FlowSpec = {
 };
 
 export const docusignFlow: FlowSpec = {
+  steps: ["A merchant's contract starts in TREX", "The agreement is filled in automatically", "The merchant signs in DocuSign", "TREX receives the signed status", "The merchant is onboarded"],
   width: 760,
   height: 112,
   ariaLabel: "DocuSign merchant onboarding: merchant contract in TREX, pre-filled agreement, DocuSign e-signature, status webhook back to TREX, merchant onboarded",
@@ -78,31 +80,8 @@ export const sapBcrsFlow: FlowSpec = {
   ],
 };
 
-export const zaiqaFlow: FlowSpec = {
-  width: 912,
-  height: 200,
-  ariaLabel: "Zaiqa: staff sign in with JWT and roles, branch-scoped access, hotel PMS and restaurant modules, domain events through Spring Modulith, billing, and per-branch reports",
-  nodes: [
-    { id: "staff", x: col(0), y: 100, label: "Staff sign-in", sub: "JWT · 7 roles", kind: "start" },
-    { id: "branch", x: col(1), y: 100, label: "Branch scope", sub: "multi-site RBAC" },
-    { id: "pms", x: col(2), y: 48, label: "Hotel PMS", sub: "rooms · folios" },
-    { id: "rest", x: col(2), y: 152, label: "Restaurant", sub: "orders · tables" },
-    { id: "events", x: col(3), y: 100, label: "Domain events", sub: "Spring Modulith", kind: "ai" },
-    { id: "billing", x: col(4), y: 100, label: "Billing", sub: "folios · invoices" },
-    { id: "reports", x: col(5), y: 100, label: "Reports", sub: "per branch", kind: "end" },
-  ],
-  edges: [
-    { from: "staff", to: "branch" },
-    { from: "branch", to: "pms" },
-    { from: "branch", to: "rest" },
-    { from: "pms", to: "events" },
-    { from: "rest", to: "events" },
-    { from: "events", to: "billing" },
-    { from: "billing", to: "reports" },
-  ],
-};
-
 export const ragFlow: FlowSpec = {
+  steps: ["HR uploads a file and picks the roles", "The text is read, split, and stored with those roles", "A signed-in user asks a question", "The search looks only at what that role may read", "The best matches are ranked", "The answer cites its source, warns, or refuses"],
   width: 912,
   height: 206,
   ariaLabel: "Role-aware RAG: HR uploads a file and picks roles, text is extracted with OCR for pictures, then embedded into Qdrant with the allowed roles. A question goes through the Spring Boot gateway and token check to a role-filtered hybrid search, a reranker, and an answer with its source. Weak matches get a warning or a refusal",
@@ -133,6 +112,7 @@ export const ragFlow: FlowSpec = {
 };
 
 export const agentFlow: FlowSpec = {
+  steps: ["A signed-in customer writes a message", "The AI agent finds the order and asks for a refund", "A second check compares it with the customer's words", "Java applies the policy and sets the amount", "The agent waits until a person approves", "Every reply is compared with the database"],
   width: 912,
   height: 206,
   ariaLabel: "AI order support agent: a customer's message goes to a LangGraph agent. A refund request passes a second check against the customer's own words, then the Java service applies the policy and sets the amount, and the request waits until a support lead approves or rejects it. An approved refund is paid once. Every reply is compared with the database before the customer sees it",

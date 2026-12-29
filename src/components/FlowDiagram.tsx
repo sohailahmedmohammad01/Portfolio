@@ -28,6 +28,8 @@ export type FlowSpec = {
   edges: FlowEdge[];
   lanes?: { y: number; label: string }[];
   ariaLabel: string;
+  /** Shown as a numbered list on phones, where the drawing would be too small to read. */
+  steps?: string[];
 };
 
 const NODE_W = 124;
@@ -69,7 +71,7 @@ export function FlowDiagram({ spec, tone = "dark", className = "" }: { spec: Flo
     return () => observer.disconnect();
   }, []);
 
-  return <div ref={ref} className={`flow flow-${tone}${drawn ? " is-drawn" : ""} ${className}`}>
+  return <div ref={ref} className={`flow flow-${tone}${drawn ? " is-drawn" : ""}${spec.steps ? " has-steps" : ""} ${className}`}>
     <div className="flow-scroll">
       <svg viewBox={`0 0 ${spec.width} ${spec.height}`} role="img" aria-label={spec.ariaLabel} style={{ maxWidth: spec.width * 1.18, minWidth: Math.round(spec.width * 0.75) }}>
         <defs>
@@ -97,6 +99,7 @@ export function FlowDiagram({ spec, tone = "dark", className = "" }: { spec: Flo
         })}</g>
       </svg>
     </div>
+    {spec.steps && <ol className="flow-steps">{spec.steps.map((step) => <li key={step}>{step}</li>)}</ol>}
     <span className="flow-hint" aria-hidden="true">SWIPE TO EXPLORE →</span>
   </div>;
 }

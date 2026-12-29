@@ -113,13 +113,13 @@ const stackGroups = [
 
 export function SmartHisCaseStudy() {
   return <article className="work-card work-card-featured his-case" id="smarthis">
-    <div className="work-card-top"><span>CASE STUDY  /  HEALTHCARE  ·  MULTI-TENANT HIS</span><span className="work-card-number">03</span></div>
+    <div className="work-card-top"><span>INDEPENDENT PROJECT  /  JAVA FULL STACK</span><span className="work-card-number">03</span></div>
 
     <div className="his-intro">
       <div className="work-card-body">
         <h3>SmartHIS — Hospital Information System</h3>
-        <p>A multi-tenant hospital platform covering registration, appointments, OP consultation, inpatient care, laboratory, billing, and reports, with many hospitals isolated in one deployment. It connects to India&apos;s Ayushman Bharat Digital Mission for ABHA, and keeps patients informed through WhatsApp.</p>
-        <p className="work-detail">I built the ABDM ABHA integration and the Twilio WhatsApp notifications, worked on multi-tenant role-based access, and set up the GitHub Actions release pipeline from pull request to production.</p>
+        <p>A complete hospital system that I designed and built alone, from scratch. It covers registration, appointments, consultation, inpatient care, laboratory, billing, and reports, and keeps each hospital&apos;s data separate.</p>
+        <p className="work-detail">It connects to India&apos;s national health ID (ABDM ABHA), sends patients WhatsApp updates, and releases through GitHub Actions.</p>
       </div>
       <ul className="his-highlights" aria-label="SmartHIS highlights">
         <li><strong>ABHA</strong><span>ABDM M1 — create · verify · link</span></li>
@@ -128,6 +128,11 @@ export function SmartHisCaseStudy() {
         <li><strong>CI/CD</strong><span>GitHub Actions · release-please</span></li>
       </ul>
     </div>
+
+    <div className="work-card-bottom">{["JAVA 21", "SPRING BOOT", "SPRING SECURITY", "THYMELEAF", "POSTGRESQL", "FLYWAY", "DOCKER", "GITHUB ACTIONS"].map((tool) => <span key={tool}>{tool}</span>)}</div>
+
+    <details className="his-deep">
+      <summary><span className="his-deep-more">Show the architecture, {modules.length} modules, and {deepDives.length} deep dives</span><span className="his-deep-less">Hide the details</span><FiChevronDown aria-hidden="true" /></summary>
 
     <div className="project-system system-02 his-system">
       <span className="system-label">PLATFORM ARCHITECTURE</span>
@@ -138,9 +143,6 @@ export function SmartHisCaseStudy() {
     <div className="his-stack">{stackGroups.map((group) => <div key={group.label}>
       <span>{group.label}</span><ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
     </div>)}</div>
-
-    <details className="his-deep">
-      <summary><span className="his-deep-more">Show the {modules.length} modules and {deepDives.length} engineering deep dives</span><span className="his-deep-less">Hide the modules and deep dives</span><FiChevronDown aria-hidden="true" /></summary>
 
     <div className="his-modules">
       <span className="his-label">HOSPITAL MODULES</span>
