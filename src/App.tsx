@@ -77,7 +77,7 @@ function Hero() {
       <div className="eyebrow"><span className="eyebrow-line" /> JAVA FULL STACK · AI BACKEND</div>
       <h1>Mohammad<br /><em>Sohail Ahmed.</em></h1>
       <p className="hero-role">Dependable Java and Python backends.<br />AI systems with measurable results.</p>
-      <p className="hero-intro">I started with Java and Spring Boot for Changi Airport Group, then built its LLM platform, TREX AI. It has enriched 100,000+ products and cut manual catalogue checks by 70–80%. Three years of experience, based in Hyderabad.</p>
+      <p className="hero-intro">I build Java and AI systems for Changi Airport Group, and I keep growing with the technology. My LLM platform, TREX AI, has enriched 100,000+ products and cut manual catalogue checks by 70–80%. Three years of experience, based in Hyderabad.</p>
       <div className="hero-specialties"><span>JAVA</span><i /><span>REACT</span><i /><span>AI AGENTS & RAG</span><i /><span>AWS</span></div>
       <div className="hero-actions">
         <a className="button button-dark" href="#work">Explore my work <FiArrowRight aria-hidden="true" /></a>
@@ -106,15 +106,16 @@ function More({ label, children }: { label: string; children: ReactNode }) {
 }
 
 const path = [
-  { when: "FIRST 1.5 YEARS", title: "Java backend developer", text: "Spring Boot services and APIs for TREX, Changi Airport Group's marketplace." },
-  { when: "THEN", title: "AI on the same platform", text: "Built TREX AI, from the LLM router to the live client demo." },
-  { when: "ON MY OWN", title: "Complete systems", text: "SmartHIS, a hospital system built alone from scratch, then a RAG platform and an AI agent." },
+  { when: "THE FOUNDATION", title: "Java backends", text: "Spring Boot services and APIs for TREX, Changi Airport Group's marketplace." },
+  { when: "THE NEXT STEP", title: "AI in production", text: "When LLMs became useful for real products, I built TREX AI on the same platform." },
+  { when: "GOING FURTHER", title: "Complete systems, end to end", text: "I built SmartHIS, a hospital system, alone from scratch, connected to India's national health ID." },
+  { when: "TODAY", title: "RAG and AI agents", text: "I build and test AI that cites its sources and asks a person before it acts." },
 ];
 
 function About() {
   return <section className="about-section section-pad" id="about">
     <div className="shell">
-      <SectionHeading number="01" eyebrow="ABOUT ME" title="From Java backends to AI people can check." />
+      <SectionHeading number="01" eyebrow="ABOUT ME" title="I keep learning, and I build what I learn." />
       <div className="about-principles">{path.map((step) => <div key={step.title}><span>{step.when}</span><strong>{step.title}</strong><small>{step.text}</small></div>)}</div>
     </div>
   </section>;
