@@ -82,8 +82,7 @@ function Hero() {
   return <section className="hero-section" id="top"><div className="hero shell">
     <div className="hero-copy">
       <h1>Mohammad <em>Sohail Ahmed</em></h1>
-      <p className="hero-title">Software Engineer</p>
-      <p className="hero-focus">AI Backend Developer</p>
+      <p className="hero-title">Software Engineer &<br />AI Backend Developer</p>
       <p className="hero-intro">I build dependable Java systems and add AI that saves people real work. My AI platform for Changi Airport Group has enriched 100,000+ products and cut manual checking by 70–80%.</p>
       <ul className="hero-facts" aria-label="At a glance">
         <li><FiBriefcase aria-hidden="true" />3 years of experience</li>

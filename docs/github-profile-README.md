@@ -1,6 +1,6 @@
 # Hi, I'm Mohammad Sohail Ahmed 👋
 
-**Software Engineer · AI Backend Developer · Java · Spring Boot · React · Python · AWS · RAG and AI Agents**
+**Software Engineer & AI Backend Developer · Java · Spring Boot · React · Python · AWS · RAG and AI Agents**
 Hyderabad, India · CJSS Technologies, building for Changi Airport Group
 
 🌐 **Portfolio:** https://sohailahmedmohammad01.github.io/Portfolio/
@@ -31,6 +31,6 @@ How to use this file (then delete this comment):
 1. On GitHub, create a new PUBLIC repository named exactly: sohailahmedmohammad01
 2. Tick "Add a README file", then replace its contents with everything above this comment.
 3. In your profile settings, add your name and a one-line bio, e.g.
-   "Software Engineer · AI Backend Developer · Java, Spring Boot, React, Python, AWS · RAG and AI agents".
+   "Software Engineer & AI Backend Developer · Java, Spring Boot, React, Python, AWS · RAG and AI agents".
 4. Pin your best public repositories (Customize your pins on your profile page).
 -->
