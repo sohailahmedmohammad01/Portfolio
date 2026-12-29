@@ -82,7 +82,8 @@ function Hero() {
   return <section className="hero-section" id="top"><div className="hero shell">
     <div className="hero-copy">
       <h1>Mohammad <em>Sohail Ahmed</em></h1>
-      <p className="hero-title">Java Full Stack &<br />AI Backend Developer</p>
+      <p className="hero-title">Software Engineer</p>
+      <p className="hero-focus">AI Backend Developer</p>
       <p className="hero-intro">I build dependable Java systems and add AI that saves people real work. My AI platform for Changi Airport Group has enriched 100,000+ products and cut manual checking by 70–80%.</p>
       <ul className="hero-facts" aria-label="At a glance">
         <li><FiBriefcase aria-hidden="true" />3 years of experience</li>
@@ -124,7 +125,7 @@ const path = [
 function About() {
   return <section className="about-section section-pad" id="about">
     <div className="shell">
-      <SectionHeading number="01" eyebrow="ABOUT ME" title="I keep learning, and I build what I learn." copy="I'm a Java full stack and AI backend developer at CJSS Technologies. I started with Java, brought AI into the same product, and now I build both together." />
+      <SectionHeading number="01" eyebrow="ABOUT ME" title="I keep learning, and I build what I learn." copy="I'm a Software Engineer at CJSS Technologies. I started with Java, brought AI into the same product, and now I build both together." />
       <div className="skill-card-grid">{path.map(({ icon: Icon, when, title, text, value, proof }) => <article className="skill-card path-card" key={title}><span className="skill-icon"><Icon aria-hidden="true" /></span><span className="path-when">{when}</span><h3>{title}</h3><p>{text}</p><div className="path-proof"><strong>{value}</strong><span>{proof}</span></div></article>)}</div>
     </div>
   </section>;
