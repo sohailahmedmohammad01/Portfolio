@@ -1,6 +1,6 @@
 # Mohammad Sohail Ahmed — Portfolio
 
-A personal portfolio built with React, TypeScript, and Vite. It presents Mohammad's backend engineering experience, selected projects, CJSS Technologies recognition, credentials, and contact details.
+A personal portfolio built with React, TypeScript, and Vite. It presents Mohammad's Java and AI engineering experience, selected projects, CJSS Technologies recognition, credentials, and contact details.
 
 ## Run locally
 
