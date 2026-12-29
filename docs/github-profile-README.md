@@ -8,7 +8,7 @@ Hyderabad, India · CJSS Technologies, building for Changi Airport Group
 
 ## What I work on
 
-- **TREX AI**: an LLM-driven product catalogue enrichment service (OpenAI, Gemini, AWS Bedrock). It has enriched 100,000+ products and cut manual catalogue QA by 70–80%. I presented it at the CJSS × CAG Annual Meet & AI Summit (Nov 2026), and it was approved for extension.
+- **TREX AI**: an LLM-driven product catalogue enrichment service (OpenAI, Gemini, AWS Bedrock). It has enriched 100,000+ products and cut manual catalogue QA by 70–80%. I presented it at the CJSS × CAG Annual Meet & AI Summit (Nov 2026).
 - **DocuSign merchant onboarding**: I designed and delivered it end to end. 200+ merchants have onboarded through it, and Changi Airport Group recognized the work.
 - **BCRS**: led the TREX design of Singapore's Beverage Container Return Scheme across all Changi merchants.
 - **[Role-Aware RAG](https://github.com/sohailahmedmohammad01/role-aware-rag)**: a document assistant that answers only from what a role may read. The right passage is in the top 5 for 95% of 500 questions over 456 pages.

@@ -132,7 +132,7 @@ function About() {
 
 const trexAi = {
   metrics: [{ value: "100,000+", label: "products enriched" }, { value: "70–80%", label: "less manual catalogue QA" }],
-  showcase: { title: "Showcased at the CJSS × CAG Annual Meet & AI Summit · Nov 2026", text: "Built single-handedly, then demoed live to Changi Airport Group stakeholders. Approved for extension." },
+  showcase: { title: "Showcased at the CJSS × CAG Annual Meet & AI Summit · Nov 2026", text: "Built single-handedly, then demoed live to Changi Airport Group stakeholders." },
   points: [
     "Merchants get suggested names, descriptions, and attributes before they submit a product, and accept changes field by field.",
     "Operators get severity-ranked audit findings and optional fixes before they approve or reject.",
