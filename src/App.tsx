@@ -181,7 +181,7 @@ function Experience() {
       <div className="employer-overview">
         <span className="experience-number">01</span>
         <div><p className="experience-client">CJSS TECHNOLOGIES · HYDERABAD</p><h3>Software Engineer</h3></div>
-        <strong>JAN 2024 — PRESENT</strong>
+        <strong>FEB 2024 — PRESENT</strong>
       </div>
       <div className="project-phases">
         {experience.map((role) => <article className="project-phase" key={role.project}>
