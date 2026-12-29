@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { FiArrowRight, FiArrowUpRight, FiAward, FiCheck, FiChevronDown, FiCode, FiCpu, FiDownload, FiLayers, FiMessageSquare, FiExternalLink, FiMenu, FiX } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiAward, FiBriefcase, FiCheck, FiChevronDown, FiCode, FiCpu, FiDownload, FiLayers, FiMapPin, FiMessageSquare, FiExternalLink, FiMenu, FiX } from "react-icons/fi";
 import portrait from "./images/sohail-professional-portrait.webp";
 import awardMoment from "./images/cjss-award-moment.jpg";
 import phoenixAward from "./images/cjss-phoenix-award.jpg";
@@ -71,26 +71,35 @@ function Header() {
   );
 }
 
+const highlights = [
+  { value: "100,000+", label: "products enriched with AI" },
+  { value: "70–80%", label: "less manual checking" },
+  { value: "200+", label: "merchants onboarded" },
+  { value: "BCRS lead", label: "TREX design for Singapore's deposit scheme" },
+];
+
 function Hero() {
   return <section className="hero-section" id="top"><div className="hero shell">
     <div className="hero-copy">
-      <div className="eyebrow"><span className="eyebrow-line" /> JAVA FULL STACK · AI BACKEND</div>
-      <h1>Mohammad<br /><em>Sohail Ahmed.</em></h1>
-      <p className="hero-role">Dependable Java and Python backends.<br />AI systems with measurable results.</p>
-      <p className="hero-intro">I build Java and AI systems for Changi Airport Group, and I keep growing with the technology. My LLM platform, TREX AI, has enriched 100,000+ products and cut manual catalogue checks by 70–80%. Three years of experience, based in Hyderabad.</p>
-      <div className="hero-specialties"><span>JAVA</span><i /><span>REACT</span><i /><span>AI AGENTS & RAG</span><i /><span>AWS</span></div>
+      <h1>Mohammad <em>Sohail Ahmed</em></h1>
+      <p className="hero-title">Java Full Stack &<br />AI Backend Developer</p>
+      <p className="hero-intro">I build dependable Java systems and add AI that saves people real work. My AI platform for Changi Airport Group has enriched 100,000+ products and cut manual checking by 70–80%.</p>
+      <ul className="hero-facts" aria-label="At a glance">
+        <li><FiBriefcase aria-hidden="true" />3 years of experience</li>
+        <li><FiMapPin aria-hidden="true" />Hyderabad, India</li>
+      </ul>
+      <ul className="hero-tools" aria-label="Main skills">{["Java", "Spring Boot", "React", "Python", "AWS", "RAG & AI agents"].map((tool) => <li key={tool}>{tool}</li>)}</ul>
       <div className="hero-actions">
-        <a className="button button-dark" href="#work">Explore my work <FiArrowRight aria-hidden="true" /></a>
-        <a className="button button-text" href={resumeHref} download={resumeFile}>Download résumé <FiDownload aria-hidden="true" /></a>
+        <a className="button button-dark" href={resumeHref} download={resumeFile}>Download résumé <FiDownload aria-hidden="true" /></a>
+        <a className="button button-outline" href="#work">See my work <FiArrowRight aria-hidden="true" /></a>
       </div>
     </div>
     <div className="hero-visual">
       <div className="hero-image-frame"><img src={portrait} alt="Professional portrait of Mohammad Sohail Ahmed in a black suit" width="1122" height="1402" fetchPriority="high" /></div>
-      <a className="hero-award-note" href="#recognition"><span aria-hidden="true">✳</span><span><strong>Best Employee Phoenix Award</strong><small>RECOGNITION · 2026</small></span><FiArrowRight aria-hidden="true" /></a>
-      <div className="hero-photo-caption"><span>MOHAMMAD SOHAIL AHMED</span><span>HYDERABAD · INDIA</span></div>
+      <a className="hero-award-note" href="#recognition"><span aria-hidden="true">✳</span><span><strong>Best Employee Phoenix Award</strong><small>CJSS TECHNOLOGIES · 2026</small></span><FiArrowRight aria-hidden="true" /></a>
       <div className="hero-accent" aria-hidden="true" />
     </div>
-  </div><div className="hero-proof-strip shell"><div><span>TREX AI</span><strong>100,000+ products enriched</strong></div><div><span>CATALOGUE QA</span><strong>70–80% less manual work</strong></div><div><span>DOCUSIGN ONBOARDING</span><strong>200+ merchants onboarded</strong></div><div><span>BCRS, SINGAPORE</span><strong>Led the TREX design</strong></div></div></section>;
+  </div><ul className="hero-numbers shell" aria-label="Main results">{highlights.map((item) => <li key={item.label}><strong>{item.value}</strong><span>{item.label}</span></li>)}</ul></section>;
 }
 
 function SectionHeading({ number, eyebrow, title, copy }: { number: string; eyebrow: string; title: string; copy?: string }) {
