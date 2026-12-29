@@ -169,6 +169,7 @@
 .path-card>p{margin:0;font-size:15px;line-height:1.65}
 .about-section .path-card .skill-icon{background:var(--surface)}
 .about-section .skill-card-grid{margin-top:34px}
+@media(min-width:861px) and (max-width:1200px){.about-section .skill-card-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.about-section .path-card{padding:20px 18px 22px}}
 .award-block{margin:34px 0 44px;scroll-margin-top:100px}
 .award-block .recognition-lead{max-width:760px;margin:18px 0;color:var(--ink);font:600 19px/1.6 "Bricolage Grotesque",sans-serif;letter-spacing:-.015em}
 .award-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
@@ -178,14 +179,3 @@
 @media(max-width:1050px){.award-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .his-deep .his-system{margin-top:18px}
 .his-deep .his-modules{margin-top:28px}
-
-/* TREX, then TREX AI, side by side. Both take the full width while a diagram is open. */
-.phase-steps{margin:22px 0 4px}
-.phase-steps>strong{display:block;margin-bottom:14px;color:var(--ink);font:600 18px/1.3 "Bricolage Grotesque",sans-serif}
-@media(min-width:1051px){
-  .project-phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
-  .project-phases>.project-phase{display:flex;flex-direction:column;margin:0}
-  .project-phases>.project-phase>.work-card-bottom{margin-top:auto;padding-top:22px}
-  .project-phases:has(.more[open])>.project-phase{grid-column:1/-1}
-  .project-phases:not(:has(.more[open]))>.project-phase>ul,.project-phases:not(:has(.more[open]))>.project-phase>.project-achievements{grid-template-columns:1fr}
-}
