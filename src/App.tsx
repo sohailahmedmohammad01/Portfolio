@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { FiArrowRight, FiArrowUpRight, FiAward, FiCheck, FiChevronDown, FiDownload, FiExternalLink, FiMenu, FiX } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiAward, FiCheck, FiChevronDown, FiCode, FiCpu, FiDownload, FiLayers, FiMessageSquare, FiExternalLink, FiMenu, FiX } from "react-icons/fi";
 import portrait from "./images/sohail-professional-portrait.webp";
 import awardMoment from "./images/cjss-award-moment.jpg";
 import phoenixAward from "./images/cjss-phoenix-award.jpg";
@@ -106,17 +106,17 @@ function More({ label, children }: { label: string; children: ReactNode }) {
 }
 
 const path = [
-  { when: "THE FOUNDATION", title: "Java backends", text: "Spring Boot services and APIs for TREX, Changi Airport Group's marketplace." },
-  { when: "THE NEXT STEP", title: "AI in production", text: "When LLMs became useful for real products, I built TREX AI on the same platform." },
-  { when: "GOING FURTHER", title: "Complete systems, end to end", text: "I built SmartHIS, a hospital system, alone from scratch, connected to India's national health ID." },
-  { when: "TODAY", title: "RAG and AI agents", text: "I build and test AI that cites its sources and asks a person before it acts." },
+  { icon: FiCode, when: "THE FOUNDATION", title: "Java backends", text: "Spring Boot services and APIs for TREX, Changi Airport Group's marketplace." },
+  { icon: FiCpu, when: "THE NEXT STEP", title: "AI in production", text: "When LLMs became useful for real products, I built TREX AI on the same platform." },
+  { icon: FiLayers, when: "GOING FURTHER", title: "Complete systems", text: "I built SmartHIS, a hospital system, alone from scratch, connected to India's national health ID." },
+  { icon: FiMessageSquare, when: "TODAY", title: "RAG and AI agents", text: "I build and test AI that cites its sources and asks a person before it acts." },
 ];
 
 function About() {
   return <section className="about-section section-pad" id="about">
     <div className="shell">
       <SectionHeading number="01" eyebrow="ABOUT ME" title="I keep learning, and I build what I learn." />
-      <div className="about-principles">{path.map((step) => <div key={step.title}><span>{step.when}</span><strong>{step.title}</strong><small>{step.text}</small></div>)}</div>
+      <div className="skill-card-grid">{path.map(({ icon: Icon, when, title, text }) => <article className="skill-card path-card" key={title}><span className="skill-icon"><Icon aria-hidden="true" /></span><span className="path-when">{when}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
     </div>
   </section>;
 }
