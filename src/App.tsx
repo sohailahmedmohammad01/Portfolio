@@ -159,7 +159,7 @@ const experience = [
       "Write JUnit and Mockito tests, validate biweekly releases, and mentor junior engineers through code reviews.",
       "Integrate TREX with the iShopChangi storefront and Okta authentication.",
     ],
-    stack: "JAVA  /  SPRING BOOT  /  GRAPHQL  /  AWS  /  DYNAMODB  /  DOCUSIGN",
+    stack: ["Java", "Spring Boot", "GraphQL", "AWS Lambda", "AppSync", "DynamoDB", "DocuSign"],
   },
 ];
 
@@ -175,31 +175,32 @@ function Experience() {
         <strong>JAN 2024 — PRESENT</strong>
       </div>
       <div className="project-phases">
-        <article className="project-phase">
-          <div className="project-phase-heading"><span>CHANGI AIRPORT GROUP / 01</span><span>AI & INNOVATION</span></div>
-          <h4>TREX AI — Product Catalogue Enrichment</h4>
-          <p className="experience-summary">An LLM service that improves and audits product listings, with people making the final decision.</p>
-          <div className="innovation-metrics" aria-label="TREX AI impact">{trexAi.metrics.map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}</div>
-          <p className="innovation-showcase"><FiAward aria-hidden="true" /><span><strong>{trexAi.showcase.title}</strong>{trexAi.showcase.text}</span></p>
-          <figure className="flow-figure"><figcaption>TREX AI  /  SYSTEM FLOW</figcaption><FlowDiagram spec={trexAiFlow} /></figure>
-          <div className="work-card-bottom">{trexAi.stack.map((item) => <span key={item}>{item}</span>)}</div>
-          <More label="Show how TREX AI works">
-            <ul>{trexAi.points.map((point) => <li key={point}>{point}</li>)}</ul>
-            <figure className="innovation-slide"><img src={trexAiTitleSlide} alt="Title slide of the TREX AI presentation: smarter product listings, built into TREX, with context in, relevant suggestions out, and people staying in control" width="1200" height="619" loading="lazy" /><figcaption>TITLE SLIDE FROM THE AI SUMMIT PRESENTATION</figcaption></figure>
-          </More>
-        </article>
-        {experience.map((role, index) => <article className="project-phase" key={role.project}>
-          <div className="project-phase-heading"><span>CHANGI AIRPORT GROUP / 0{index + 2}</span><span>JAVA & CLOUD</span></div>
+        {experience.map((role) => <article className="project-phase" key={role.project}>
+          <div className="project-phase-heading"><span>CHANGI AIRPORT GROUP / 01</span><span>JAVA & CLOUD</span></div>
           <h4>{role.project}</h4><p className="experience-summary">{role.summary}</p>
           <div className="project-achievements" aria-label="Key achievements">{role.achievements.map((item) => <div key={item.title}>
             <span>{item.tag}</span><strong>{item.title}</strong><p>{item.text}</p>
           </div>)}</div>
-          <p className="experience-stack">{role.stack}</p>
-          <More label="Show daily work and system flows">
-            <ul>{role.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+          <ul>{role.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+          <div className="work-card-bottom">{role.stack.map((item) => <span key={item}>{item}</span>)}</div>
+          <More label="Show the system flows">
             {role.diagrams.map((diagram) => <figure className="flow-figure" key={diagram.caption}><figcaption>{diagram.caption}</figcaption><FlowDiagram spec={diagram.spec} /></figure>)}
           </More>
         </article>)}
+        <article className="project-phase">
+          <div className="project-phase-heading"><span>CHANGI AIRPORT GROUP / 02</span><span>AI & INNOVATION</span></div>
+          <h4>TREX AI — Product Catalogue Enrichment</h4>
+          <p className="experience-summary">An LLM service that improves and audits product listings, with people making the final decision.</p>
+          <div className="innovation-metrics" aria-label="TREX AI impact">{trexAi.metrics.map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}</div>
+          <p className="innovation-showcase"><FiAward aria-hidden="true" /><span><strong>{trexAi.showcase.title}</strong>{trexAi.showcase.text}</span></p>
+          <div className="phase-steps"><strong>How it works</strong><ol className="flow-steps">{trexAiFlow.steps?.map((step) => <li key={step}>{step}</li>)}</ol></div>
+          <div className="work-card-bottom">{trexAi.stack.map((item) => <span key={item}>{item}</span>)}</div>
+          <More label="Show the diagram and details">
+            <figure className="flow-figure"><figcaption>TREX AI  /  SYSTEM FLOW</figcaption><FlowDiagram spec={trexAiFlow} /></figure>
+            <ul>{trexAi.points.map((point) => <li key={point}>{point}</li>)}</ul>
+            <figure className="innovation-slide"><img src={trexAiTitleSlide} alt="Title slide of the TREX AI presentation: smarter product listings, built into TREX, with context in, relevant suggestions out, and people staying in control" width="1200" height="619" loading="lazy" /><figcaption>TITLE SLIDE FROM THE AI SUMMIT PRESENTATION</figcaption></figure>
+          </More>
+        </article>
       </div>
     </div>
   </section>;
