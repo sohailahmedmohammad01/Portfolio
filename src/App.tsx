@@ -106,17 +106,17 @@ function More({ label, children }: { label: string; children: ReactNode }) {
 }
 
 const path = [
-  { icon: FiCode, when: "THE FOUNDATION", title: "Java backends", text: "Spring Boot services and APIs for TREX, Changi Airport Group's marketplace." },
-  { icon: FiCpu, when: "THE NEXT STEP", title: "AI in production", text: "When LLMs became useful for real products, I built TREX AI on the same platform." },
-  { icon: FiLayers, when: "GOING FURTHER", title: "Complete systems", text: "I built SmartHIS, a hospital system, alone from scratch, connected to India's national health ID." },
-  { icon: FiMessageSquare, when: "TODAY", title: "RAG and AI agents", text: "I build and test AI that cites its sources and asks a person before it acts." },
+  { icon: FiCode, when: "THE FOUNDATION", title: "Java backends", text: "Spring Boot services for TREX, Changi Airport Group's marketplace. I also led its side of BCRS, Singapore's container deposit scheme.", value: "200+", proof: "merchants onboarded" },
+  { icon: FiCpu, when: "THE NEXT STEP", title: "AI in production", text: "When LLMs became useful for real products, I built TREX AI on the same platform.", value: "100,000+", proof: "products enriched" },
+  { icon: FiLayers, when: "GOING FURTHER", title: "Complete systems", text: "I built SmartHIS, a hospital system, alone from scratch, connected to India's national health ID.", value: "12", proof: "hospital modules" },
+  { icon: FiMessageSquare, when: "TODAY", title: "RAG and AI agents", text: "I build and test AI that cites its sources and asks a person before it acts.", value: "95%", proof: "right passage in the top 5" },
 ];
 
 function About() {
   return <section className="about-section section-pad" id="about">
     <div className="shell">
-      <SectionHeading number="01" eyebrow="ABOUT ME" title="I keep learning, and I build what I learn." />
-      <div className="skill-card-grid">{path.map(({ icon: Icon, when, title, text }) => <article className="skill-card path-card" key={title}><span className="skill-icon"><Icon aria-hidden="true" /></span><span className="path-when">{when}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
+      <SectionHeading number="01" eyebrow="ABOUT ME" title="I keep learning, and I build what I learn." copy="I'm a Java full stack and AI backend developer at CJSS Technologies. I started with Java, brought AI into the same product, and now I build both together." />
+      <div className="skill-card-grid">{path.map(({ icon: Icon, when, title, text, value, proof }) => <article className="skill-card path-card" key={title}><span className="skill-icon"><Icon aria-hidden="true" /></span><span className="path-when">{when}</span><h3>{title}</h3><p>{text}</p><div className="path-proof"><strong>{value}</strong><span>{proof}</span></div></article>)}</div>
     </div>
   </section>;
 }
