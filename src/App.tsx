@@ -221,9 +221,9 @@ const work = {
     title: "AI Support Platform",
     description: "One support system for many shops, each with its own rules, orders and data. The AI answers questions and prepares refunds, Java applies the policy, a person decides, and Kafka carries every refund event to an audit trail.",
     detail: "PostgreSQL shows each request only its own shop's orders and refunds. All AI calls go through a gateway with budgets, rate limits and a cache. Switching to a second AI provider is tested with a simulated one. Refund events use the outbox pattern, so refunds keep working while Kafka is down and the events arrive later. It runs on a free local model. Next: Kubernetes, monitoring and load tests.",
-    tools: ["JAVA 17", "SPRING BOOT", "KAFKA", "POSTGRESQL", "REDIS", "PYTHON", "LANGGRAPH", "MCP", "QDRANT", "DOCKER"],
+    tools: ["JAVA 17", "SPRING BOOT", "REACT", "TYPESCRIPT", "KAFKA", "POSTGRESQL", "REDIS", "PYTHON", "LANGGRAPH", "MCP", "QDRANT", "DOCKER"],
     results: [
-      { value: "105", label: "automated tests, with real Kafka and PostgreSQL" },
+      { value: "121", label: "automated tests, with real Kafka and PostgreSQL" },
       { value: "0", label: "refund events lost when Kafka was stopped during a refund" },
       { value: "3 s", label: "until the waiting events arrived after Kafka was back" },
       { value: "10 / 10", label: "new messages sorted correctly: wants a person, or not" },
