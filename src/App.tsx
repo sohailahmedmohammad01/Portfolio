@@ -10,7 +10,7 @@ import { CredentialCards, SkillsSection } from "./components/ProfileDetails";
 import { FlowDiagram, type FlowSpec } from "./components/FlowDiagram";
 import { BrandMark } from "./components/BrandMark";
 import { SmartHisCaseStudy } from "./components/SmartHisCaseStudy";
-import { agentFlow, docusignFlow, ragFlow, sapBcrsFlow, trexAiFlow } from "./diagrams";
+import { agentFlow, docusignFlow, platformFlow, ragFlow, sapBcrsFlow, trexAiFlow } from "./diagrams";
 
 const resumeFile = "Mohammad_Sohail_Ahmed_Resume.pdf";
 const resumeHref = `${import.meta.env.BASE_URL}docs/${resumeFile}`;
@@ -215,8 +215,26 @@ function Experience() {
 }
 
 const work = {
-  rag: {
+  platform: {
     number: "01",
+    label: "INDEPENDENT PROJECT  /  JAVA + AI PLATFORM",
+    title: "AI Support Platform",
+    description: "One support system for many shops, each with its own rules, orders and data. The AI answers questions and prepares refunds, Java applies the policy, a person decides, and Kafka carries every refund event to an audit trail.",
+    detail: "PostgreSQL shows each request only its own shop's rows. All AI calls go through a gateway with budgets, rate limits, a cache and a backup model. Refund events use the outbox pattern, so refunds keep working while Kafka is down and the events arrive later. It runs on a free local model. Next: Kubernetes, monitoring and load tests.",
+    tools: ["JAVA 17", "SPRING BOOT", "KAFKA", "POSTGRESQL", "REDIS", "PYTHON", "LANGGRAPH", "MCP", "QDRANT", "DOCKER"],
+    results: [
+      { value: "105", label: "automated tests, with real Kafka and PostgreSQL" },
+      { value: "0", label: "refund events lost when Kafka was stopped during a refund" },
+      { value: "3 s", label: "until the waiting events arrived after Kafka was back" },
+      { value: "10 / 10", label: "new messages sorted correctly: wants a person, or not" },
+    ],
+    video: { file: "ai-support-platform-demo", seconds: 85, label: "Demo: a refund is approved while Kafka is stopped, and no event is lost" },
+    system: "system-01",
+    spec: platformFlow,
+    footer: "One shop per row · Person approves · Every event recorded",
+  },
+  rag: {
+    number: "02",
     label: "INDEPENDENT PROJECT  /  APPLIED AI",
     title: "Role-Aware RAG Platform",
     description: "A document assistant that answers only from what your role is allowed to read. HR uploads a file and chooses the roles. Each question is then answered from those documents, with its source.",
@@ -235,7 +253,7 @@ const work = {
     footer: "Role-filtered search · Cited answers · Warns or refuses on weak matches",
   },
   agent: {
-    number: "02",
+    number: "03",
     label: "INDEPENDENT PROJECT  /  AI AGENTS",
     title: "AI Order Support Agent",
     description: "An AI agent for a made-up online shop. It answers order questions and prepares refunds. The AI can only ask for a refund: Java code applies the policy and sets the amount, and a person approves it.",
@@ -266,7 +284,7 @@ type Project = {
   spec: FlowSpec;
   footer: string;
   results: { value: string; label: string }[];
-  repo: string;
+  repo?: string;
   video: { file: string; seconds: number; label: string };
 };
 
@@ -276,7 +294,7 @@ function WorkCard({ project }: { project: Project }) {
     <div className="his-intro work-intro">
       <div className="work-card-body">
         <h3>{project.title}</h3><p>{project.description}</p>
-        <a className="work-repo" href={project.repo} target="_blank" rel="noreferrer">View code and test results on GitHub <FiExternalLink aria-hidden="true" /></a>
+        {project.repo && <a className="work-repo" href={project.repo} target="_blank" rel="noreferrer">View code and test results on GitHub <FiExternalLink aria-hidden="true" /></a>}
       </div>
       <ul className="his-highlights" aria-label={`${project.title} results`}>{project.results.map((result) => <li key={result.label}><strong>{result.value}</strong><span>{result.label}</span></li>)}</ul>
     </div>
@@ -300,8 +318,9 @@ function WorkCard({ project }: { project: Project }) {
 function Work() {
   return <section className="work-section section-pad" id="work">
     <div className="shell">
-      <div className="work-top"><SectionHeading number="03" eyebrow="SELECTED WORK" title="Ideas into architecture." /><span className="work-count">THREE SELECTED PROJECTS</span></div>
+      <div className="work-top"><SectionHeading number="03" eyebrow="SELECTED WORK" title="Ideas into architecture." /><span className="work-count">FOUR SELECTED PROJECTS</span></div>
       <div className="work-grid">
+        <WorkCard project={work.platform} />
         <WorkCard project={work.rag} />
         <WorkCard project={work.agent} />
         <SmartHisCaseStudy />
