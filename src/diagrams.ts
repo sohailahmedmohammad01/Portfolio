@@ -115,7 +115,7 @@ export const platformFlow: FlowSpec = {
   steps: ["A customer of one shop writes a message", "The AI agent reads that shop's rules and orders", "Java applies the policy and sets the amount", "A support lead approves or rejects", "The refund and its event are saved together", "Kafka carries the event to the audit trail"],
   width: 912,
   height: 206,
-  ariaLabel: "AI support platform: a customer's message goes to a LangGraph agent, which reaches the AI models through a gateway with budgets, a cache and a backup model. The Java order service applies the shop's policy and sets the refund amount, and the refund waits until a support lead approves it and it is paid once. Each refund event is saved in an outbox in the same transaction, sent through Kafka, and recorded once in an audit trail",
+  ariaLabel: "AI support platform: a customer's message goes to a LangGraph agent, which reaches the AI models through a gateway with budgets, rate limits and a cache. The Java order service applies the shop's policy and sets the refund amount, and the refund waits until a support lead approves it and it is paid once. Each refund event is saved in an outbox in the same transaction, sent through Kafka, and recorded once in an audit trail",
   lanes: [{ y: 22, label: "ONE REFUND" }, { y: 138, label: "BEHIND IT" }],
   nodes: [
     { id: "message", x: col(0), y: 56, label: "Message", sub: "one shop's customer", kind: "start" },
