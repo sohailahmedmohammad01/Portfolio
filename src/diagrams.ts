@@ -111,6 +111,37 @@ export const ragFlow: FlowSpec = {
   ],
 };
 
+export const platformFlow: FlowSpec = {
+  steps: ["A customer of one shop writes a message", "The AI agent reads that shop's rules and orders", "Java applies the policy and sets the amount", "A support lead approves or rejects", "The refund and its event are saved together", "Kafka carries the event to the audit trail"],
+  width: 912,
+  height: 206,
+  ariaLabel: "AI support platform: a customer's message goes to a LangGraph agent, which reaches the AI models through a gateway with budgets, a cache and a backup model. The Java order service applies the shop's policy and sets the refund amount, and the refund waits until a support lead approves it and it is paid once. Each refund event is saved in an outbox in the same transaction, sent through Kafka, and recorded once in an audit trail",
+  lanes: [{ y: 22, label: "ONE REFUND" }, { y: 138, label: "BEHIND IT" }],
+  nodes: [
+    { id: "message", x: col(0), y: 56, label: "Message", sub: "one shop's customer", kind: "start" },
+    { id: "agent", x: col(1), y: 56, label: "AI agent", sub: "LangGraph", kind: "ai" },
+    { id: "policy", x: col(2), y: 56, label: "Java via MCP", sub: "policy + amount" },
+    { id: "waiting", x: col(3), y: 56, label: "Refund waits", sub: "agent pauses" },
+    { id: "lead", x: col(4), y: 56, label: "Support lead", sub: "approve / reject" },
+    { id: "pay", x: col(5), y: 56, label: "Pay once", sub: "by the Java code", kind: "end" },
+    { id: "gateway", x: col(1), y: 172, label: "LLM gateway", sub: "budgets + fallback", kind: "ai" },
+    { id: "outbox", x: col(2), y: 172, label: "Outbox", sub: "same transaction" },
+    { id: "kafka", x: col(3), y: 172, label: "Kafka", sub: "refund events" },
+    { id: "audit", x: col(4), y: 172, label: "Audit trail", sub: "each event once", kind: "end" },
+  ],
+  edges: [
+    { from: "message", to: "agent" },
+    { from: "agent", to: "policy" },
+    { from: "policy", to: "waiting" },
+    { from: "waiting", to: "lead" },
+    { from: "lead", to: "pay" },
+    { from: "agent", to: "gateway", route: "v", label: "asks" },
+    { from: "policy", to: "outbox", route: "v", dashed: true, label: "event" },
+    { from: "outbox", to: "kafka" },
+    { from: "kafka", to: "audit" },
+  ],
+};
+
 export const agentFlow: FlowSpec = {
   steps: ["A signed-in customer writes a message", "The AI agent finds the order and asks for a refund", "A second check compares it with the customer's words", "Java applies the policy and sets the amount", "The agent waits until a person approves", "Every reply is compared with the database"],
   width: 912,
