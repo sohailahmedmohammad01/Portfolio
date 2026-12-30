@@ -6,7 +6,7 @@ const certificationsUrl = `${profileUrl}details/certifications/`;
 const skillGroups = [
   { icon: FiLayers, title: "Java backend", description: "Secure services and maintainable APIs.", skills: ["Java (8–21)", "Spring Boot", "Spring Security", "JPA / Hibernate", "REST APIs", "GraphQL", "Microservices"] },
   { icon: FiCpu, title: "AI & LLM systems", description: "Grounded answers, with people in control.", skills: ["Python", "FastAPI", "RAG", "AI Agents", "LangGraph", "MCP", "LLM Evaluation", "OpenAI / Gemini / Bedrock"] },
-  { icon: FiCode, title: "Frontend & data", description: "The page and the database around the service.", skills: ["React", "TypeScript", "SQL", "PostgreSQL", "DynamoDB"] },
+  { icon: FiCode, title: "Frontend & data", description: "The page and the database around the service.", skills: ["React", "TypeScript", "SQL", "PostgreSQL", "DynamoDB", "Redis"] },
   { icon: FiCloud, title: "Cloud & delivery", description: "From code review to production.", skills: ["AWS Lambda", "AppSync", "ECS", "Docker", "GitHub Actions", "JUnit", "Datadog"] },
 ];
 
@@ -18,6 +18,7 @@ export function SkillsSection() {
         <div className="skill-card-top"><span className="skill-icon"><Icon aria-hidden="true" /></span><span className="skill-number">0{index + 1}</span></div>
         <h3>{title}</h3><p>{description}</p><ul className="skill-pills">{skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
       </article>)}</div>
+      <p className="skills-learning"><strong>Currently learning</strong> Apache Kafka and Kubernetes</p>
     </div>
   </section>;
 }
